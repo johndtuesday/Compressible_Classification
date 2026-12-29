@@ -1,11 +1,11 @@
 # Source record and attribution
 
-The accompanying manuscript is John A. Evans, *Universal placement/material layout pairs for compressible anisotropic solids* (December 2026, revised December 29). The paper directory contains the revised 43-page PDF, its TeX inputs, and editable TikZ illustrations. The revision adds the Lean formalization note on page 42 and updated bibliographic references and GitHub links to the three preceding manuscripts. The numbering of the mathematical results and all Lean source files are unchanged from Stage 06.
+The accompanying manuscript is John A. Evans, *Universal placement/material layout pairs for compressible anisotropic solids* (December 2026, revised December 29). The paper directory contains the revised 43-page PDF, its TeX inputs, and editable TikZ illustrations. The revision adds the Lean formalization note and its repository link on page 42 and updated bibliographic references and GitHub links to the three preceding manuscripts. The numbering of the mathematical results and all Lean source files are unchanged from Stage 06.
 
 | Current file | SHA-256 |
 | --- | --- |
-| paper/Universal_Compressible.pdf | `bf149b3dd3853ce37225397f6028eaabc9a8920e025667a3686f6d1c7a4223a8` |
-| Universal_Compressible_Source.zip (separate manuscript source archive) | `fdd35fa3ce8af97f2587f45915d5ab9b082b027f9eb47850ce4e9aab7ec0738a` |
+| paper/Universal_Compressible.pdf | `241adc02646fceaf3373a85f59ec83dc3fb4b1fc1b8d99e2754a543e6860688f` |
+| Universal_Compressible_Source.zip (separate manuscript source archive) | `5e42da1b430b74fb0d67c68f6583dd17478ad2579e54106757646b4d72b850b6` |
 
 The following digests identify the original manuscript snapshot used in the development of Stage 06. They are retained for provenance, not as checksums of the revised manuscript.
 

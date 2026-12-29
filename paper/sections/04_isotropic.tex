@@ -1,0 +1,36 @@
+\section{Universal placements for isotropic materials}\label{sec:isotropic}
+\subsection{Universal equilibrium and constitutive tests}
+\begin{definition}[Universal isotropic placement]
+A smooth orientation-preserving placement is locally universal for the compressible isotropic class if $\Div \mathbf{P}=0$ for every smooth common stored-energy function $W(I_1,I_2,I_3)$. We impose no body forces, allow law-dependent boundary tractions, and impose no stress-free-reference or stability condition.
+\end{definition}
+We refer to imposing equilibrium for a particular stored-energy function as a \emph{constitutive test}. A necessary condition for universality is that equilibrium hold for every such test. Our objective is to select a small set of functions for which the corresponding equilibrium equations are also sufficient to establish universality.
+
+\subsection{Affine placements}
+\run{First test.} Select $W=I_1/2$. Since $I_1=\tr \mathbf{C}=\sum_{i,A}F_{iA}^2$, its stress is $\mathbf{P}=\mathbf{F}$. Write $\Lap f=\sum_A\partial_A^2f$ for the Laplacian of a scalar field, and apply this operator componentwise to vectors. The equilibrium equations then yield
+\[
+ (\Div \mathbf{F})_i=\sum_A\partial_A F_{iA}=\Lap\chi_i=0.
+\]
+\run{Second test.} Select $W=I_1^2/4$. Its stress is $\mathbf{P}=I_1\mathbf{F}$. Expanding the divergence by the product rule gives $I_1\Div \mathbf{F}+\mathbf{F}\Grad I_1=0$. From the first test $\Div \mathbf{F}=0$, and since $\mathbf{F}$ is invertible, $\Grad I_1=0$. Thus $I_1$ is constant on the ball: integrate its zero gradient along any segment joining two points.
+
+Accordingly, the first test establishes that the components of $\boldsymbol{\chi}$ are harmonic (i.e., their Laplacians vanish), whereas the second establishes that the sum of the squares of their first derivatives is constant. Combining these two observations, we find
+\[
+ 0=\Lap I_1
+ =2\sum_{i,A}F_{iA}\Lap F_{iA}
+  +2\sum_{i,A,B}(\partial_BF_{iA})^2
+ =2\sum_{i,A,B}(\partial_BF_{iA})^2 .
+\]
+Indeed $\Lap F_{iA}=\partial_A\Lap\chi_i=0$, by commutation of partial derivatives of smooth functions. As each summand in the final expression is nonnegative, it follows that each $\partial_BF_{iA}=0$, and $\mathbf{F}$ is constant. Integrating the constant derivative of $\boldsymbol{\chi}$ gives
+\begin{equation}\label{eq:affine}
+ \boldsymbol{\chi}(\X)=\mathbf{b}_0+\mathbf{F}\X,\qquad \det \mathbf{F}>0,
+\end{equation}
+where $\mathbf{b}_0$ is a constant translation vector. Thus the placement is affine. Figure~\ref{fig:tests} summarizes the two independent pieces of information that led to it.
+
+\fig{\testfigure}{Two isotropic constitutive tests establishing the necessity of an affine placement. The first yields a harmonic placement and the second, in conjunction with the first, yields a constant $I_1$. The Laplacian of $I_1$ then establishes that the deformation gradient is constant.}{tests}
+
+Conversely, for an affine placement all three isotropic invariants are constant and the stress from any common isotropic energy is a constant matrix. Consequently, the divergence of the stress vanishes, establishing sufficiency. We have thus recovered the following result (Ericksen~\cite{Ericksen55}, with the two-test proof from \cite[Proposition~9.2]{EvansIso}).
+\begin{theorem}[Ericksen's affine-placement theorem]\label{thm:iso}
+A placement is locally universal for the compressible isotropic class if and only if it is orientation-preserving and affine, as in~\eqref{eq:affine}. Equilibrium for the two fixed energies $I_1/2$ and $I_1^2/4$ suffices.
+\end{theorem}
+
+It is important to note that in isotropic elasticity the affineness of the placement is sufficient for equilibrium irrespective of the stored-energy function. In anisotropic elasticity, the additional invariants may depend on position even when the deformation gradient is constant, owing to the spatial variation of the material directions. Theorem~\ref{thm:iso} nevertheless establishes a necessary condition for universality in each of the three remaining constitutive classes. We now derive the additional conditions on their material layouts.
+

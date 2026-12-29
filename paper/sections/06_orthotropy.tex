@@ -1,0 +1,102 @@
+\section[Orthotropic materials]{Universal placement--material layout pairs for orthotropic materials}\label{sec:ortho}
+\subsection{The placement--material layout problem}
+Having determined the admissible layouts for transverse isotropy, we turn our attention to orthotropic materials. In this case, we prescribe $\boldsymbol{\chi}$ and two perpendicular preferred lines $\mathbf{N}_1,\mathbf{N}_2$. Their common perpendicular determines the third. A placement--material layout pair is locally universal if it satisfies $\Div \mathbf{P}=0$ for every smooth common energy $W(I_1,\ldots,I_7)$, with the same assumptions on body forces and tractions. This family contains the transversely isotropic constitutive laws associated with either preferred line individually.
+
+\subsection{Universal equilibrium equations}
+The orthotropic stress is $\mathbf{P}=2\sum_{i=1}^7 W_i \mathbf{F} \mathbf{T}_i$. Following the procedure adopted in Section~\ref{sec:ti_equil}, choose $W=I_i$ for $i=1,\ldots,7$. The equations $\Div(\mathbf{F}\mathbf{T}_i)=0$ follow. Choosing $W=I_3^2/2$ gives $\mathbf{F}\mathbf{T}_3\Grad I_3=0$, hence $\Grad I_3=0$ because $\mathbf{F}\mathbf{T}_3$ is invertible. Finally choose $W=I_3I_i$ for each $i$. The product rule leaves $\mathbf{F}\mathbf{T}_3\Grad I_i=0$. Thus all seven invariants are constant. Conversely these conditions imply equilibrium for every common energy because the coefficients $W_i$ are then constant. In other words, the universal equilibrium equations are
+\begin{equation}\label{eq:ortho_general}
+ \Grad I_i=0,\qquad \Div(\mathbf{F}\mathbf{T}_i)=0,\qquad i=1,\ldots,7.
+\end{equation}
+Note that the derivation is identical to that for transverse isotropy, with the addition of the two directional invariants $I_6$ and $I_7$.
+
+\subsection{Reduction to an affine placement}
+By Theorem~\ref{thm:iso}, $\mathbf{F}$ must again be constant. The isotropic tensor equations hold automatically. The remaining equations in~\eqref{eq:ortho_general} are
+\begin{equation}\label{eq:ortho_reduced}
+ \begin{aligned}
+ &I_4,I_5,I_6,I_7\text{ constant},\\
+ &\Div \mathbf{D}_1=0,\qquad \Div(\mathbf{C}\mathbf{D}_1+\mathbf{D}_1\mathbf{C})=0,\\
+ &\Div \mathbf{D}_2=0,\qquad \Div(\mathbf{C}\mathbf{D}_2+\mathbf{D}_2\mathbf{C})=0 .
+ \end{aligned}
+\end{equation}
+Here $\mathbf{D}_i=\mathbf{N}_i\otimes \mathbf{N}_i$. Comparing~\eqref{eq:ortho_reduced} to~\eqref{eq:ti_reduced}, we recognize two sets of transversely isotropic equations, coupled solely by the condition $\mathbf{N}_1\cdot \mathbf{N}_2=0$. We may therefore employ the results of the preceding section for each of these lines individually.
+
+\subsection{Three distinct (simple) principal stretches}
+Each preferred line must solve the transversely isotropic problem with this same affine placement. By Theorem~\ref{thm:ti}, if the principal stretches differ, each line is uniform. Their common perpendicular is also uniform. Conversely the constant frame has constant invariants and tensors, so the reduced equations hold. This establishes both necessity and sufficiency when all three principal stretches are distinct.
+
+\subsection{One simple and two equal principal stretches}
+Apply the one-line classification separately to $\mathbf{N}_1,\mathbf{N}_2$. If both are uniform then the third line is uniform. If one is nonuniform, it lies in the repeated plane and turns with $h$. A uniform vector perpendicular to all its varying directions must be perpendicular to the whole plane: a varying unit direction in a plane takes at least two nonparallel values. If instead both preferred lines vary, they both lie in that plane. Their perpendicularity means their angles differ by a constant right angle locally, and the third axis is the simple line, i.e., the principal line belonging to the non-repeated stretch. In either case a material axis occupies the simple principal line and the others turn together. Conversely, the varying in-plane directions satisfy the calculation~\eqref{eq:profileforce} and the corresponding constant-invariant equations, while a fixed line has constant dyad and constant invariants. Thus every such frame satisfies~\eqref{eq:ortho_reduced}.
+
+\subsection{Three equal principal stretches: moving orthonormal frames}\label{sec:ortho_frame}
+When $\mathbf{C}=d\mathbf{I}$, all directional invariants are constant and $\mathbf{C}\mathbf{D}_i+\mathbf{D}_i\mathbf{C}=2d\mathbf{D}_i$. The additional conditions reduce to two equations,
+\begin{equation}\label{eq:ortstatic}
+ \Div(\mathbf{N}_1\otimes \mathbf{N}_1)=0,\qquad \Div(\mathbf{N}_2\otimes \mathbf{N}_2)=0.
+\end{equation}
+They are again independent of the uniform dilation $d$. The additional difficulty, in comparison with transverse isotropy, lies in the requirement that neighboring directions in the two families remain mutually perpendicular. To determine the consequences of this constraint, we consider the derivatives of all three material axes simultaneously.
+In the orthotropic case let $\mathbf U_i=\mathbf N_i$ for $i=1,2,3$. In particular $\mathbf U_3$ is a consistent unit choice for the common perpendicular. The notation $\mathbf U_i$ will allow us to use the same orthonormal-frame calculation for orthotropy and, after orthogonalization, monoclinic symmetry. These constitute a moving orthonormal frame. At each point
+\[
+ \mathbf{U}_1\otimes \mathbf{U}_1+\mathbf{U}_2\otimes \mathbf{U}_2+\mathbf{U}_3\otimes \mathbf{U}_3=\mathbf{I}
+\]
+because the projections of a vector along an orthonormal basis sum to the vector. Taking divergence, the first two dyad equations give $\Div(\mathbf{U}_3\otimes \mathbf{U}_3)=0$. Lemma~\ref{lem:nil} applies to each of the three unit fields: their integral curves are straight and their divergences vanish. In particular $\D_{\mathbf{U}_1} \mathbf{U}_1=\D_{\mathbf{U}_2} \mathbf{U}_2=\D_{\mathbf{U}_3} \mathbf{U}_3=0$, and each derivative matrix has square zero.
+
+We now express every derivative of the three axes in the frame itself. Differentiating $\mathbf{U}_1\cdot \mathbf{U}_2=0$ in the direction $\mathbf{W}$ gives $\mathbf{U}_2\cdot\D_{\mathbf{W}}\mathbf{U}_1=-\mathbf{U}_1\cdot\D_{\mathbf{W}}\mathbf{U}_2$, and differentiating a unit length shows that each derivative is perpendicular to the vector being differentiated. Along $\mathbf{U}_1$, since $\D_{\mathbf{U}_1} \mathbf{U}_1=0$, both $\D_{\mathbf{U}_1} \mathbf{U}_2$ and $\D_{\mathbf{U}_1} \mathbf{U}_3$ are perpendicular to $\mathbf{U}_1$. Thus $\D_{\mathbf{U}_1} \mathbf{U}_2=a \mathbf{U}_3$ and $\D_{\mathbf{U}_1} \mathbf{U}_3=-a \mathbf{U}_2$ for some scalar $a$. Repeating along $\mathbf{U}_2$ and $\mathbf{U}_3$ gives all the entries in the table below. Here $b,c$ are the two other scalar turning rates. The row is the direction in which we differentiate and the column is the vector being differentiated:
+\begin{equation}\label{eq:frametable}
+\begin{array}{c|ccc}
+ &\mathbf{U}_1&\mathbf{U}_2&\mathbf{U}_3\\\hline
+ \D_{\mathbf{U}_1}&0&a \mathbf{U}_3&-a \mathbf{U}_2\\
+ \D_{\mathbf{U}_2}&b \mathbf{U}_3&0&-b \mathbf{U}_1\\
+ \D_{\mathbf{U}_3}&c \mathbf{U}_2&-c \mathbf{U}_1&0
+\end{array}
+\end{equation}
+The square of the derivative of each vector is zero. These are squares of linear maps at a point, not second material derivatives. For example $(\D \mathbf{U}_1)\mathbf{U}_2=b \mathbf{U}_3$ and $(\D \mathbf{U}_1)\mathbf{U}_3=c \mathbf{U}_2$, so $(\D \mathbf{U}_1)^2\mathbf{U}_2=bc\,\mathbf{U}_2=0$. Similarly $(\D \mathbf{U}_2)^2\mathbf{U}_1=-ac\,\mathbf{U}_1=0$ and $(\D \mathbf{U}_3)^2\mathbf{U}_1=ab\,\mathbf{U}_1=0$. Consequently
+\begin{equation}\label{eq:abc}
+ ab=ac=bc=0 .
+\end{equation}
+At each point at most one of the three rates is nonzero.
+
+In a neighborhood where $c\ne0$, $a=b=0$. All three directional derivatives of $\mathbf{U}_3$ vanish there. Since $\mathbf{U}_1,\mathbf{U}_2,\mathbf{U}_3$ span the space, $\D \mathbf{U}_3=0$. Hence $\mathbf{U}_3=\mathbf{M}$ is constant. In that neighborhood $\D_{\mathbf{U}_1} \mathbf{U}_1=\D_{\mathbf{U}_2} \mathbf{U}_1=0$ and $\D_{\mathbf{U}_1} \mathbf{U}_2=\D_{\mathbf{U}_2} \mathbf{U}_2=0$, so the fields $\mathbf{U}_1,\mathbf{U}_2$ are constant in directions tangent to planes normal to $\mathbf{U}_3$. As explained in Section~\ref{sec:ti}, they have precisely the plane-profile form~\eqref{eq:turn}, with $\mathbf U_1=\mathbf U$ and $\mathbf U_2=\mathbf U_{\perp}$. Choose the fixed planar basis with the orientation of $(\mathbf U_1,\mathbf U_2)$ so that $\theta'(h)=c$. If $a\ne0$ then $\mathbf{U}_1$ is fixed and the other two axes form the rotation profile, and if $b\ne0$ then $\mathbf{U}_2$ is fixed instead. Figure~\ref{fig:frames} identifies the three possibilities by the colors of the marked axes.
+\fig{\framefigure}{A profile of perpendicular axes. The dark, teal, or rust arrow outside the planes is the indicated fixed axis, while the other two turn together between planes. Teal denotes $\mathbf U_1=\mathbf N_1$, rust $\mathbf U_2=\mathbf N_2$, and navy $\mathbf U_3=\mathbf N_3$ in every drawing. The fixed axis is not a distinguished strain direction in this equal-stretch case. The arrows indicate directions. Equation~\eqref{eq:abc} says that only one of these turning mechanisms can be active at a point.}{frames}
+
+\subsubsection{Continuation of a frame through stationary points}
+At a stationary point, all three rates in~\eqref{eq:frametable} vanish. The pointwise constraint~\eqref{eq:abc} does not by itself ensure that the same material axis is fixed on a neighborhood of such a point. We must rule out a change of active label across stationary regions accumulating at a point.
+
+Work in an open ball about the point. For definiteness suppose $c\ne0$ at a point in the ball. The local profile just proved has fixed normal $\mathbf{U}_3$, and within a plane perpendicular to it both the frame and $c=\theta'(h)$ are constant. The entire slice of that plane in the ball has these same values: continue along a straight segment in that slice from the given point. At a putative interior endpoint of the regular part, $c$ retains its nonzero value and the frame retains its value by continuity, so the same local plane profile extends the segment. This contradicts an interior end. The identical argument applies to the plane slices of the $a$ and $b$ branches.
+
+Now suppose two distinct active labels, say $a$ and $c$, occur arbitrarily close to a stationary point $\mathbf{X}_*$, at sequences $\mathbf{X}_a,\mathbf{X}_c$ tending to it. The corresponding plane normals approach $\mathbf{U}_1(\mathbf{X}_*)$ and $\mathbf{U}_3(\mathbf{X}_*)$, which are perpendicular. Each plane slice is filled with its respective nonzero turning rate. To see why the two slices must intersect inside the ball for sufficiently close points, write their unit normals as $\mathbf{M}_a=\mathbf{U}_1(\mathbf{X}_a)$ and $\mathbf{M}_c=\mathbf{U}_3(\mathbf{X}_c)$. With $\mathbf{Y}$ measured from $\mathbf{X}_*$, the plane equations are
+\[
+ \mathbf{M}_a\cdot \mathbf{Y}=\mathbf{M}_a\cdot(\mathbf{X}_a-\mathbf{X}_*),\qquad
+ \mathbf{M}_c\cdot \mathbf{Y}=\mathbf{M}_c\cdot(\mathbf{X}_c-\mathbf{X}_*).
+\]
+Seek $\mathbf{Y}=\alpha \mathbf{M}_a+\beta \mathbf{M}_c$. This yields a two-by-two linear system with diagonal entries one, off-diagonal entries $\mathbf{M}_a\cdot \mathbf{M}_c$ and determinant $1-(\mathbf{M}_a\cdot \mathbf{M}_c)^2$. The determinant tends to one while the right sides tend to zero, so the solution $\mathbf{Y}$ tends to zero. The intersection lies in the ball (see \fg{intersect}). It would have both $a$ and $c$ nonzero, contrary to \eqref{eq:abc}. All pairs of distinct labels give the same contradiction.
+\fig{\intersectionfigure}{A section through the two plane normals near a stationary particle $\mathbf{X}_*$. Regular plane slices with different active labels have nearly perpendicular normals and offsets tending to zero. In this schematic section, the two slice equations have an intersection $\mathbf{Q}$ near $\mathbf{X}_*$, inside the ball. Each slice would require its own turning rate to remain nonzero at $\mathbf{Q}$, which is impossible by \eqref{eq:abc}.}{intersect}
+
+On some smaller ball either all the rates vanish, or there is at most one nonzero rate label throughout. In the first case the frame is constant, since all directional derivatives along the basis vanish. In the second case the corresponding fixed field has all its derivatives zero on the whole smaller ball, including stationary points. For example, if only $c$ can be nonzero, $\D \mathbf{U}_3=0$ everywhere and the derivative of $\mathbf{U}_1,\mathbf{U}_2$ in every direction perpendicular to $\mathbf{U}_3$ is zero everywhere. On each plane slice integrate those derivatives along segments to obtain a single value, allowing stationary intervals of $h$. Use a smooth local angle of $\mathbf{U}_1$ in the plane and the consistent perpendicular $\mathbf{U}_2$ to obtain \eqref{eq:turn} throughout. We have thus proved that any nonuniform frame has a fixed axis on a neighborhood of every interior particle, not only on the regular set. Conversely, a fixed axis has a constant dyad, and each in-plane axis satisfies~\eqref{eq:profileforce}. Hence~\eqref{eq:ortstatic} holds and every displayed frame is universal.
+
+The moving-frame calculation uses the same compatibility viewpoint as the director geometry discussed in Section~\ref{sec:ti}: rather than prescribing independent derivatives, differentiate the actual unit lengths and pairwise orthogonality. Here the simultaneous nilpotence of the three derivatives imposes the particularly strong restrictions~\eqref{eq:abc}. This is a geometric conclusion, independent of the values of the strain.
+
+\subsection{Five sufficient constitutive tests}\label{sec:ortho_tests}
+As in the transversely isotropic problem, we first impose the two isotropic tests to establish affineness of the placement. For the two lines, retain the single-line polynomial $H_1=I_5+I_3I_4$ and define $H_2=I_7+I_3I_6$. Rather than testing $H_1,H_2$ separately, we can combine them.
+For orthotropy, the energies $I_4,I_6$ give both dyad equations. The moving-frame derivatives in \eqref{eq:frametable} and restriction \eqref{eq:abc} use only those dyad equations, regardless of the spectrum of $\mathbf{C}$. At every point at most one axis can be the direction of variation. The mixed energy $H_1+2H_2$ then gives $\mathbf{G}_{\mathbf N_1}+2\mathbf{G}_{\mathbf N_2}=0$, where $\mathbf{G}_{\mathbf N}$ is the expression in~\eqref{eq:G}.
+
+We claim that this single force equation supplies $\mathbf{G}_{\mathbf N_1}=\mathbf{G}_{\mathbf N_2}=0$ individually. At a point where one preferred field is stationary, its $\mathbf{G}$ is zero since every term in~\eqref{eq:G} is linear in its derivative. The other $\mathbf{G}$ must also vanish. At a point where both vary, the frame table and \eqref{eq:abc} imply the third axis is stationary. Denote its dyad by $\mathbf{D}_3$. Since $\mathbf{D}_1+\mathbf{D}_2+\mathbf{D}_3=\mathbf{I}$, the first derivatives of $\mathbf{D}_1,\mathbf{D}_2$ sum to zero at that point. At constant $\mathbf{C}$, the expression $\mathbf{G}_{\mathbf N}$ for a divergence-free dyad is the divergence of
+\[
+ \mathbf{C}\mathbf{D}+\mathbf{D}\mathbf{C}+I_3\mathbf{D}+I_3(\mathbf{C}:\mathbf{D})\mathbf{C}^{-1}.
+\]
+This matrix is linear in $\mathbf{D}$, with constant coefficients (note $\mathbf{C}:\mathbf{D}=s_{\mathbf N}$). The sum of the divergences associated with $\mathbf{D}_1,\mathbf{D}_2$ is therefore zero at the point. We have both $\mathbf{G}_{\mathbf N_1}+\mathbf{G}_{\mathbf N_2}=0$ and $\mathbf{G}_{\mathbf N_1}+2\mathbf{G}_{\mathbf N_2}=0$. Subtraction gives $\mathbf{G}_{\mathbf N_2}=0$ and then $\mathbf{G}_{\mathbf N_1}=0$. The one-line result for both fields gives the uniform or repeated-plane alternatives when the stretches are unequal. For equal stretches the frame result applies directly. All those layouts were verified above.
+
+The five fixed energies $I_1/2,I_1^2/4,I_4,I_6,H_1+2H_2$ thus imply universality. The choice of unequal weights allows us to separate the two remaining forces. No minimality is asserted.
+
+\subsection{Classification}
+The classification established above is summarized in the following theorem and illustrated in Figure~\ref{fig:atlasOR}.
+\fig[t]{\atlastwo}{Admissible orthotropic material layouts for a fixed affine placement. Teal, rust, and dark blue distinguish the three material axes. Left: every uniform orthotropic frame is admissible for any principal stretches. Middle: for two equal stretches, the fixed axis (any of the three material labels) must be the simple principal line, and the other two rotate in the repeated-stretch plane. Right: for equal stretches, the fixed axis can be chosen arbitrarily and can carry any of the three material labels. Both nonuniform examples show the third material axis fixed, $\mathbf N_3=\mathbf M$, with $\mathbf N_1,\mathbf N_2$ turning in parallel planes. The first or second material axis could instead occupy the fixed direction.}{atlasOR}
+\begin{theorem}[Orthotropic placement--material layout pairs]\label{thm:ortho}
+A placement--material layout pair for this constitutive class is locally universal if and only if the placement is affine~\eqref{eq:affine} and its frame belongs locally to the following families:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Three distinct principal stretches: any uniform orthonormal frame.
+\item Exactly two equal principal stretches: any uniform frame, or a frame with one fixed material axis equal to the simple principal line and the other two turning together in the repeated-stretch plane, as in~\eqref{eq:turn}.
+\item Three equal principal stretches: any uniform frame, or a frame with any one fixed material axis and the other two turning in parallel planes perpendicular to that axis, as in~\eqref{eq:turn}.
+\end{enumerate}
+Any one of the three material labels can be the fixed axis of a nonuniform frame.
+\end{theorem}
+In Figure~\ref{fig:atlasOR}, the fixed material axis of the nonuniform layout is shown in dark blue. In a nonuniform profile the frame consists of $\mathbf U,\mathbf U_{\perp},\mathbf M$ in some order. For exactly two equal stretches the fixed line is the simple principal line, but any one of the three material labels can occupy it. With three equal stretches any one label can be fixed in any direction, and the other two turn about it. The uniform frame is always allowed.
+
+In comparison with the transversely isotropic classification, the orthogonality constraint excludes the general nonparallel straight-row constructions in the equal-stretch case. In the monoclinic problem that follows, the preferred lines are not perpendicular. We will show how the additional mixed force equation recovers a perpendicular frame and selects just one of its three possible fixed axes.

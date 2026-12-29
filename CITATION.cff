@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using these proofs."
+title: "Universal placement/material layout pairs for compressible anisotropic solids"
+type: software
+authors:
+  - family-names: Evans
+    given-names: John A.
+preferred-citation:
+  type: unpublished
+  title: "Universal placement/material layout pairs for compressible anisotropic solids"
+  authors:
+    - family-names: Evans
+      given-names: John A.
+  year: 2026
+  notes: "Manuscript revised December 29, 2026."

@@ -1,0 +1,345 @@
+\section[Transversely isotropic materials]{Universal placement--material layout pairs for transversely isotropic materials}\label{sec:ti}
+\subsection{The placement--material layout problem}
+A transversely isotropic problem is specified by a placement $\boldsymbol{\chi}$ and a reference field of preferred lines, locally represented by $\mathbf{N}_1$. We shall write $\mathbf{N}=\mathbf{N}_1$ while considering a single line. A placement--material layout pair is called locally universal if the equilibrium equation $\Div \mathbf{P}=0$ holds for every smooth common energy $W(I_1,\ldots,I_5)$ from the indicated class, subject to the same assumptions as in the isotropic problem. We first derive its equilibrium equations without assuming anything about the deformation gradient.
+
+\subsection{Universal equilibrium equations}\label{sec:ti_equil}
+We first derive necessary and sufficient equilibrium equations for universality without restricting the placement to be affine. By~\eqref{eq:piola}, the stress is $\mathbf{P}=2\sum_{i=1}^5 W_i\mathbf{F}\mathbf{T}_i$, with $\mathbf{T}_i$ given in Table~\ref{tab:derivatives}. Select $W=I_i$ for each $i=1,\ldots,5$. The stress is $\mathbf{P}=2\mathbf{F}\mathbf{T}_i$, so
+\begin{equation}\label{eq:ti_linear}
+ \Div(\mathbf{F}\mathbf{T}_i)=0,\qquad i=1,\ldots,5.
+\end{equation}
+The linear tests alone yield the tensor divergence conditions. To obtain conditions on the spatial variation of the invariants, we consider additional stored-energy functions involving the volume invariant $I_3$.
+
+Select $W=I_3^2/2$. The stress is $\mathbf{P}=2I_3\mathbf{F}\mathbf{T}_3$. By the product rule~\eqref{eq:scalarproduct} and~\eqref{eq:ti_linear},
+\[
+ \tfrac12\Div \mathbf{P}=\mathbf{F}\mathbf{T}_3\Grad I_3=0.
+\]
+Since $\mathbf{F}\mathbf{T}_3=I_3\mathbf{F}\mathbf{C}^{-1}$ is invertible (both $\mathbf{F},\mathbf{C}$ are invertible and $I_3>0$), $\Grad I_3=0$. Next choose $W=I_3I_i$. Then $\mathbf{P}/2=I_3\mathbf{F}\mathbf{T}_i+I_i \mathbf{F}\mathbf{T}_3$. Both tensor divergences vanish by~\eqref{eq:ti_linear}, and $\Grad I_3=0$, so
+\[
+ \tfrac12\Div \mathbf{P}=\mathbf{F}\mathbf{T}_3\Grad I_i=0.
+\]
+Consequently $\Grad I_i=0$ for each available invariant. Conversely, if the five invariants are constant and~\eqref{eq:ti_linear} holds, the coefficients $W_i$ are constant throughout the body for any common energy function, so every stress has zero divergence by the chain rule. We have obtained the necessary and sufficient universal equilibrium equations without any assumption of an affine placement:
+\begin{equation}\label{eq:ti_general}
+ \Grad I_i=0,\qquad \Div(\mathbf{F}\mathbf{T}_i)=0,\qquad i=1,\ldots,5 .
+\end{equation}
+We return to the question of a sufficient set of constitutive tests in Section~\ref{sec:ti_tests}.
+
+\subsection{Reduction to an affine placement}\label{sec:ti_reduction}
+The two isotropic tests from Section~\ref{sec:isotropic} are permitted transversely isotropic energies. Hence by Theorem~\ref{thm:iso} the placement must be affine. Fix any such placement. Both $\mathbf F$ and $\mathbf C$ are constant. In particular, we may choose a single fixed reference principal basis $\mathbf E_1,\mathbf E_2,\mathbf E_3$ throughout the ball. Thus $\Div \mathbf{P}=\mathbf{F}\Div \mathbf{S}$ and $\Div(\mathbf{F}\mathbf{T}_i)=\mathbf{F}\Div \mathbf{T}_i$. Invertibility of $\mathbf{F}$ makes the equations equivalent to $\Div \mathbf{T}_i=0$. The first three invariants and their tensor derivatives are already constant. With $\mathbf{D}=\mathbf{N}\otimes \mathbf{N}=\mathbf{D}_1$, the remaining conditions are exactly
+\begin{equation}\label{eq:ti_reduced}
+ I_4,I_5\text{ constant},\qquad
+ \Div(\mathbf{N}\otimes \mathbf{N})=0,\qquad \Div(\mathbf{C}\mathbf{D}+\mathbf{D}\mathbf{C})=0 .
+\end{equation}
+We refer to the last two equations as the one-line tensor equations. These, together with the constant directional invariants, are sufficient by~\eqref{eq:ti_general}.
+
+In particular, for any affine placement, a uniform material layout satisfies all of these conditions. To determine whether nonuniform layouts are admissible, we must distinguish between the three possible multiplicities of the eigenvalues of $\mathbf{C}$.
+\subsection{Three distinct (simple) principal stretches}
+Suppose that the three principal stretches are distinct. We now show that the preferred line must be spatially uniform. By~\eqref{eq:ti_reduced}, the invariants $I_4,I_5$ are constant. Equations~\eqref{eq:readcomponents} are a linear system for the squares of the components of $\mathbf{N}$:
+\[
+ \begin{pmatrix}1&1&1\\d_1&d_2&d_3\\d_1^2&d_2^2&d_3^2\end{pmatrix}
+ \begin{pmatrix}(\mathbf{N}\cdot \mathbf{E}_1)^2\\(\mathbf{N}\cdot \mathbf{E}_2)^2\\(\mathbf{N}\cdot \mathbf{E}_3)^2\end{pmatrix}
+ =\begin{pmatrix}1\\I_4\\I_5\end{pmatrix}.
+\]
+Subtract the first column from each of the other two. The factors $d_2-d_1$ and $d_3-d_1$ can be taken out of those columns. Expansion along the first row then gives the determinant $(d_2-d_1)(d_3-d_1)(d_3-d_2)$. It is nonzero if all three squared stretches differ. The right side and coefficient matrix are constant, so the squared components are constant. Each nonzero component has constant sign by continuity on the connected ball, and a component whose square is zero is identically zero. Hence the line is uniform.
+
+This establishes necessity and sufficiency for the case of distinct principal stretches. The determinant calculation explains exactly why the conclusion of \cite{YaGo21} follows for distinct stretches, but not for repeated stretches.
+\subsection{One simple and two equal principal stretches}
+\subsubsection{A geometric restriction}
+Set $d_1=d_2=d\ne e=d_3$ and let $\mathbf{M}=\mathbf{E}_3$ be a fixed unit representative of the simple principal line (the eigenspace of the non-repeated eigenvalue $e$). Now
+\[
+ I_4=d+(e-d)(\mathbf{N}\cdot \mathbf{M})^2,\qquad
+ I_5=d^2+(e^2-d^2)(\mathbf{N}\cdot \mathbf{M})^2.
+\]
+Consequently, constancy of the directional invariants constrains only the squared component of $\mathbf{N}$ along $\mathbf{M}$. We must still impose the two tensor divergence conditions in~\eqref{eq:ti_reduced}. To this end, we establish a geometric lemma that will also prove useful for the equal-stretch and two-line problems.
+
+\begin{lemma}[Straight lines of zero spreading]\label{lem:nil}
+For a smooth unit vector field $\mathbf{N}$, the equation $\Div(\mathbf{N}\otimes \mathbf{N})=0$ is equivalent to the two equations
+\begin{equation}\label{eq:straight}
+ \D_{\mathbf{N}} \mathbf{N}=0,\qquad \Div \mathbf{N}=0.
+\end{equation}
+If either of these equivalent sets of equations holds, the derivative $\mathbf{L}=\D \mathbf{N}$ satisfies $\mathbf{L}^2=0$ and has rank at most one at every point. Here the rank of a matrix is the dimension of its image, and its kernel consists of all vectors mapped to zero. If $\mathbf{L}\ne0$, it has the form $\mathbf{A}\otimes \mathbf{B}$ for nonzero perpendicular vectors $\mathbf{A},\mathbf{B}$, both perpendicular to $\mathbf{N}$.
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:product}, $\Div(\mathbf{N}\otimes \mathbf{N})=\D_{\mathbf{N}}\mathbf{N}+\mathbf{N}\Div \mathbf{N}$. Its first part is perpendicular to $\mathbf{N}$ and its second parallel to $\mathbf{N}$, so the sum is zero exactly when both vanish.
+
+For the additional restriction on the derivative, write $(\D_{\mathbf{N}}\mathbf{N})_A=\sum_B N_B\partial_BN_A$. Here $N_A$ is the $A$th material Cartesian component of $\mathbf N$. Its divergence is zero and expands to
+\[
+ 0=\sum_{A,B}(\partial_AN_B)(\partial_BN_A)
+       +\sum_{A,B}N_B\partial_B\partial_AN_A
+   =\tr(\mathbf{L}^2)+\mathbf{N}\cdot\Grad(\Div \mathbf{N})=\tr(\mathbf{L}^2).
+\]
+Here we commuted derivatives and used the second equation in~\eqref{eq:straight}. The first equation implies $\mathbf{L}\mathbf{N}=0$, whereas differentiation of $|\mathbf{N}|^2=1$ yields $\mathbf{N}\cdot \mathbf{L}\mathbf{W}=0$ for every $\mathbf{W}$. Consequently, $\mathbf{N}$ is in the kernel of $\mathbf{L}$, and $\mathbf{L}$ maps the plane perpendicular to $\mathbf{N}$ into itself. In an orthonormal basis of that plane the restricted derivative is a two-by-two matrix $\mathbf{K}$ with zero trace and $\tr(\mathbf{K}^2)=0$. Write
+\[
+ [\mathbf K]=\begin{pmatrix}a_0&b_1\\c_0&-a_0\end{pmatrix}.
+\]
+Multiplying gives $\mathbf{K}^2=(a_0^2+b_1c_0)\mathbf{I}_{\!2\times2}$ (the two-by-two identity). The condition $\tr(\mathbf K^2)=0$ forces the factor to vanish. Hence $\mathbf{K}^2=0$ and $\mathbf{L}^2=0$. The image of $\mathbf{K}$ lies in its kernel, so its rank is at most one in the two-dimensional plane, and the same holds for $\mathbf{L}$. A nonzero rank-one matrix has all its columns parallel to a fixed nonzero vector $\mathbf{A}$. The proportionality factors form a vector $\mathbf{B}$ for which $\mathbf{L}=\mathbf{A}\otimes \mathbf{B}$. From $\mathbf{L}^2=(\mathbf{A}\cdot \mathbf{B})\mathbf{L}=0$ we have $\mathbf{A}\cdot \mathbf{B}=0$. Since the image lies in $\mathbf{N}^\perp$ (the plane perpendicular to $\mathbf{N}$), $\mathbf{A}\cdot \mathbf{N}=0$, and $\mathbf{L}\mathbf{N}=\mathbf{A}(\mathbf{B}\cdot \mathbf{N})=0$ implies $\mathbf{B}\cdot \mathbf{N}=0$.
+\end{proof}
+
+Call a point \emph{regular for a line field} if $\D \mathbf{N}\ne0$ there, and stationary if $\D \mathbf{N}=0$. At a regular point the three vectors $\mathbf{A},\mathbf{B},\mathbf{N}$ of Lemma~\ref{lem:nil} define an orthogonal basis, as on the left of \fg{components}. The dyad equation alone says that the directional derivatives of $\mathbf{N}$ along $\mathbf{N}$ and along $\mathbf{A}$ vanish at the point. Only derivatives in directions with a nonzero component along $\mathbf{B}$ may be nonzero. We now apply the strain-weighted condition to locate $\mathbf{C}\mathbf{N}$ relative to this frame.
+\fig{\eigenfigure}{The derivative at a regular point determines two perpendicular directions $\mathbf{A},\mathbf{B}$ in the plane normal to $\mathbf{N}$ (left). A vector $\mathbf{C}\mathbf{N}$ could have components along all three. The constant-invariant and strain-weighted force equations remove the components along $\mathbf{A},\mathbf{B}$, respectively, leaving $\mathbf{C}\mathbf{N}$ parallel to $\mathbf{N}$ (right). The projection is schematic.}{components}
+
+\begin{lemma}[A varying line must be principal]\label{lem:principal}
+If a preferred line satisfies the one-line tensor equations in~\eqref{eq:ti_reduced} and has constant squared fiber stretch, then $\mathbf{C}\mathbf{N}$ is parallel to $\mathbf{N}$ at every regular point.
+\end{lemma}
+\begin{proof}
+Put $\mathbf{D}=\mathbf{N}\otimes \mathbf{N}$. Since $\mathbf{C}$ is constant and symmetric, $\Div(\mathbf{C}\mathbf{D})=\mathbf{C}\Div \mathbf{D}=0$ and $\mathbf{D}\mathbf{C}=\mathbf{N}\otimes(\mathbf{C}\mathbf{N})$. The second tensor equation becomes
+\[
+ 0=\Div(\mathbf{D}\mathbf{C})=\D_{\mathbf{C}\mathbf{N}}\mathbf{N}+\mathbf{N}\,\Div(\mathbf{C}\mathbf{N}).
+\]
+The two terms are perpendicular because $\mathbf{N}$ is unit. In particular $\mathbf{L}(\mathbf{C}\mathbf{N})=0$. By Lemma~\ref{lem:nil}, at a regular point $\mathbf{L}=\mathbf{A}\otimes \mathbf{B}$, so $\mathbf{B}\cdot \mathbf{C}\mathbf{N}=0$. The scalar invariant $\mathbf{N}\cdot \mathbf{C}\mathbf{N}$ is constant. Differentiating it in all directions gives $0=2\mathbf{L}^{\mathsf T}\mathbf{C}\mathbf{N}=2\mathbf{B}(\mathbf{A}\cdot \mathbf{C}\mathbf{N})$, so $\mathbf{A}\cdot \mathbf{C}\mathbf{N}=0$. Since $\mathbf{A},\mathbf{B},\mathbf{N}$ are three nonzero mutually perpendicular vectors, $\mathbf{C}\mathbf{N}$ is parallel to $\mathbf{N}$.
+\end{proof}
+
+\subsubsection{Plane profiles}
+For the case of two equal stretches above, at a regular point Lemma~\ref{lem:principal} makes the line an eigenline, either in the repeated plane or the one-dimensional eigenspace associated with the simple stretch. The regular set is open, and on a small regular neighborhood the squared component $(\mathbf{N}\cdot \mathbf{M})^2$ is continuous and can take only the values zero and one. If it equals one at a regular point, it must equal one on that neighborhood, and the unit vector is $\mathbf{M}$ or $-\mathbf{M}$ there with a continuous choice of sign. That contradicts regularity. Thus it is zero at every regular point. If there is even one such point, the constancy of $I_4=d+(e-d)(\mathbf{N}\cdot \mathbf{M})^2$ implies $\mathbf{N}\cdot \mathbf{M}=0$ throughout the ball, even at stationary points.
+
+The geometry in Figure~\ref{fig:layers} suggests using a coordinate adapted to the simple principal line. Put $h=\mathbf{M}\cdot\X$. Points of a plane perpendicular to $\mathbf{M}$ have the same value of $h$. Choose a fixed orthonormal basis $\mathbf R_1,\mathbf R_2$ of the plane normal to $\mathbf M$. Here these may be taken as $\mathbf E_1,\mathbf E_2$ of the repeated eigenspace, but we use the separate symbols $\mathbf R_1,\mathbf R_2$ because the same construction will also be used in an arbitrary plane when all stretches are equal. Locally there is a smooth angle $\theta(\X)$ with $\mathbf N=\cos\theta\,\mathbf R_1+\sin\theta\,\mathbf R_2$. This follows by choosing a continuous branch of the angle of a unit vector in a small arc of the circle. Its in-plane perpendicular unit vector is $\mathbf U_{\perp}=-\sin\theta\,\mathbf R_1+\cos\theta\,\mathbf R_2$. Consequently $\D\mathbf N=\mathbf U_{\perp}\otimes\Grad\theta$, and \eqref{eq:straight} gives
+\[
+ \mathbf{N}\cdot\Grad\theta=0,\qquad \mathbf U_{\perp}\cdot\Grad\theta=0.
+\]
+The vectors $\mathbf N,\mathbf U_{\perp}$ span the repeated plane. The gradient of $\theta$ therefore has no component in the plane. For two points in the same plane slice of the ball, integrate along their joining segment to find equal values of $\theta$. It is a function of $h=\mathbf{M}\cdot\X$ alone. We have obtained the planar profile with one scalar function $\theta(h)$: 
+\begin{equation}\label{eq:turn}
+ \mathbf U(h)=\cos\theta(h)\,\mathbf R_1+\sin\theta(h)\,\mathbf R_2,\qquad
+ \mathbf U_{\perp}(h)=-\sin\theta(h)\,\mathbf R_1+\cos\theta(h)\,\mathbf R_2 .
+\end{equation}
+The three vectors $\mathbf U,\mathbf U_{\perp},\mathbf M$ are mutually perpendicular unit vectors. Here $\mathbf{N}=\mathbf{U}(h)$, and the two in-plane directions turn together between planes about the fixed normal $\mathbf{M}$. Each plane is parallel to the repeated-stretch plane. If there are no regular points, the derivative of $\mathbf{N}$ vanishes everywhere and the line is uniform. This proves necessity of the plane-profile form.
+
+For sufficiency take an arbitrary smooth rotation profile $\mathbf{N}=\mathbf{U}(h)$ in the repeated-stretch plane. The derivative is $\mathbf{N}'(h)\otimes \mathbf{M}$, where prime denotes differentiation with respect to $h=\mathbf{M}\cdot\X$. Since $\mathbf{N}\cdot \mathbf{M}=0$, also $\mathbf{N}'\cdot \mathbf{M}=0$. Hence
+\begin{equation}\label{eq:profileforce}
+ \D_{\mathbf{N}} \mathbf{N}=\mathbf{N}'(h)(\mathbf{M}\cdot \mathbf{N})=0,\qquad
+ \Div \mathbf{N}=\mathbf{N}'(h)\cdot \mathbf{M}=0.
+\end{equation}
+As $\mathbf{C}\mathbf{N}=d\mathbf{N}$, the invariants $I_4=d$ and $I_5=d^2$ are constant and $\mathbf{C}\mathbf{D}+\mathbf{D}\mathbf{C}=2d\mathbf{D}$. The two tensor equations follow from~\eqref{eq:profileforce} and~\eqref{eq:product}. This proves sufficiency. Notice that the calculation of~\eqref{eq:profileforce} applies to any vector depending only on $h$ and perpendicular to $\mathbf{M}$, not only a unit vector. This observation will be useful again.
+
+\subsection{Three equal principal stretches}\label{sec:rigid}
+Suppose $\mathbf{C}=d\mathbf{I}$, $d>0$. Each unit line has $I_4=d$, $I_5=d^2$, and $\mathbf{C}\mathbf{D}+\mathbf{D}\mathbf{C}=2d\mathbf{D}$. Thus~\eqref{eq:ti_reduced} reduces to the single equation
+\begin{equation}\label{eq:tistatic}
+ \Div(\mathbf{N}_1\otimes \mathbf{N}_1)=0 .
+\end{equation}
+The rigid placement has $\mathbf{C}=\mathbf{I}$: $\mathbf{F}$ is an orientation-preserving orthogonal matrix (a rotation) and $\mathbf{b}_0$ is a translation. More generally, for $\mathbf{C}=d\mathbf{I}$, $\mathbf{F}/\sqrt d$ is a rotation because its transpose times itself is $\mathbf{I}$ and its determinant is positive. The placement is a rotation and translation combined with uniform dilation by $\sqrt d$. The equation is the same for every one of these placements, including the undeformed body. Lemma~\ref{lem:nil} identifies its two independent geometric conditions: zero bend and zero spreading.
+\subsubsection{Straight bundles and their plane cuts}
+We first characterize the fibers associated with a solution of~\eqref{eq:tistatic}, then study the relative positions of neighboring fibers. By Lemma~\ref{lem:nil}, $\D_{\mathbf{N}}\mathbf{N}=0$. Follow a fiber $\boldsymbol{\Gamma}(\ell)$ parametrized by arclength $\ell$, so $\boldsymbol{\Gamma}'(\ell)=\mathbf{N}(\boldsymbol{\Gamma}(\ell))$. Differentiating along this curve gives $\boldsymbol{\Gamma}''(\ell)=\D_{\mathbf{N}}\mathbf{N}=0$. Its tangent is constant and the curve is a segment of a straight line. To interpret the condition $\Div \mathbf{N}=0$, we examine the variation in cross-sectional area of a bundle of these lines.
+
+Choose local reference Cartesian coordinates $(r,s,\zeta)$ centered at the particle such that $\mathbf{N}$ at that particle is in the positive $\zeta$ direction. On a small neighborhood $\mathbf{N}$ has positive vertical component (by continuity). Each nearby straight fiber crosses the horizontal plane $\zeta=0$ exactly once locally. Label a crossing $(\xi,\eta,0)$ by the planar vector $\mathbf{Q}=(\xi,\eta)$. Write the up-pointing unit vector at the crossing as
+\[
+ \mathbf{N}(\mathbf{Q},0)=\frac{(\mathbf{V}(\mathbf{Q}),1)}{\sqrt{1+|\mathbf{V}(\mathbf{Q})|^2}},
+\]
+where, for this cut, the two-component slope $\mathbf{V}(\mathbf{Q})$ is the ratio of the horizontal components of $\mathbf{N}$ to its vertical component. The slope $\mathbf V$ is a two-component vector on the cut, not a unit material direction. Thus the horizontal displacement per unit rise $\zeta$ is $\mathbf{V}(\mathbf{Q})$. Since the fibers are straight, the point at height $\zeta$ on that fiber is
+\begin{equation}\label{eq:bundle}
+ (r,s,\zeta)=(\mathbf{Q}+\zeta\mathbf{V}(\mathbf{Q}),\zeta).
+\end{equation}
+Conversely any smooth slope field on the cut gives such a straight-line arrangement locally. The derivative of this mapping at $\zeta=0$ has block form $\left(\begin{smallmatrix}\mathbf{I}_{\!2\times2}&\mathbf{V}\\0&1\end{smallmatrix}\right)$ with determinant one. The inverse function theorem (a smooth mapping with invertible derivative is locally a smooth change of coordinates) permits us to recover $\mathbf{Q}$ and $\zeta$ uniquely on a sufficiently small neighborhood. No local fiber crossings occur. The unit vector at the point is the same as at its entry site.
+
+Consider the two horizontal sections of the bundle depicted in \fg{slopecut}. A small region of the lower horizontal plane is carried to a small region of the upper horizontal plane by $\mathbf{Q}\mapsto \mathbf{Q}+\zeta\mathbf{V}(\mathbf{Q})$. The ratio of their differential horizontal areas is the determinant
+\begin{equation}\label{eq:area}
+ A(\mathbf{Q},\zeta)=\det(\mathbf{I}_{\!2\times2}+\zeta\D \mathbf{V}(\mathbf{Q}))=
+    1+\zeta\Divcut \mathbf{V}(\mathbf{Q})+\zeta^2\det\D \mathbf{V}(\mathbf{Q}).
+\end{equation}
+On the cut, $\D$ denotes differentiation with respect to the two coordinates $\mathbf Q$, rather than the three material coordinates $\X$. Here $\D \mathbf{V}$ is the two-by-two derivative relative to $\mathbf{Q}$, $\Divcut \mathbf{V}$ is its trace, and the expansion follows by multiplying out the two-by-two determinant. For sufficiently small $\zeta$ the determinant is positive, so it equals the (unsigned) area ratio. The area of the infinitesimal horizontal section projected orthogonally onto the plane normal to its central fiber is its area times the vertical component of the unit tangent. This factor is constant along that fiber. Therefore the ratio of projected normal areas is also $A(\mathbf{Q},\zeta)$. We are comparing infinitesimal sections of a bundle about the central fiber, not arbitrary finite quadrilaterals. Constant normal area means $A(\mathbf{Q},\zeta)=1$.
+\fig{\diskfigure}{The lower cut carries the entry sites $\mathbf{Q}$ and slopes $\mathbf{V}(\mathbf{Q})$. Each site maps to $\mathbf{Q}+\zeta\mathbf{V}(\mathbf{Q})$ at height $\zeta$. The example shown is $\mathbf{V}(\xi,\eta)=(0,k\xi)$ with nonzero constant $k$: the horizontal rectangular cut becomes a sheared parallelogram of exactly the same area. The highlighted gold fiber joins corresponding sites. The height is not arclength. Projecting infinitesimal horizontal sections onto planes normal to the central fiber gives equal infinitesimal normal areas.}{slopecut}
+
+We now establish the equivalence between the geometric requirement of constant normal area and the divergence condition $\Div \mathbf{N}=0$ for an arbitrary smooth slope field. Using the local inverse of~\eqref{eq:bundle}, define $\mathbf{W}(r,s,\zeta)=(\mathbf{V}(\mathbf{Q}),1)$. The vector $\mathbf{W}$ is tangent to the fibers and is constant as we follow one of them. Thus $\mathbf{W}\cdot\Grad|\mathbf{W}|=0$ and $\mathbf{N}=\mathbf{W}/|\mathbf{W}|$ has divergence $\Div \mathbf{N}=\Div \mathbf{W}/|\mathbf{W}|$. At fixed $\zeta$ the derivative of $(r,s)$ with respect to $\mathbf{Q}$ is $\mathbf{K}_{\zeta}=\mathbf{I}_{\!2\times2}+\zeta\D \mathbf{V}(\mathbf{Q})$. The inverse derivative is $\mathbf{K}_{\zeta}^{-1}$, so the derivative of the horizontal components of $\mathbf{W}$ with respect to $(r,s)$ equals $\D \mathbf{V}(\mathbf{Q})\mathbf{K}_{\zeta}^{-1}$. Its third component is constant. By the determinant derivative, holding $\mathbf{Q}$ fixed,
+\[
+ \Div \mathbf{W}=\tr(\D \mathbf{V}(\mathbf{Q})\mathbf{K}_{\zeta}^{-1})=\frac{\partial_\zeta A(\mathbf{Q},\zeta)}{A(\mathbf{Q},\zeta)} .
+\]
+Since $|\mathbf{W}|>0$ and $A(\mathbf{Q},0)=1$, $\Div \mathbf{N}=0$ everywhere in a small bundle precisely when $A(\mathbf{Q},\zeta)$ stays one at every height. Comparing the two coefficients of $\zeta,\zeta^2$ in \eqref{eq:area}, we have proved:
+
+\begin{theorem}[Slope data for a straight bundle]\label{thm:cut}
+Fix an orientation-preserving affine placement with $\mathbf C=d\mathbf I$, $d>0$. A transversely isotropic placement--material layout pair with this placement is locally universal if and only if its fibers can be represented, on a suitable Cartesian cut, by \eqref{eq:bundle} with a smooth planar field $\mathbf{V}$ satisfying
+\begin{equation}\label{eq:planar}
+ \boxed{\Divcut \mathbf{V}=0,\qquad \det\D \mathbf{V}=0.}
+\end{equation}
+Equivalently, the fibers are straight and preserve their infinitesimal normal bundle area.
+\end{theorem}
+
+Two examples suffice to illustrate the significance of both conditions in~\eqref{eq:planar}. If $\mathbf{V}(\xi,\eta)=(0,k\xi)$, then $[\D\mathbf V]=\left(\begin{smallmatrix}0&0\\k&0\end{smallmatrix}\right)$ and $A(\mathbf{Q},\zeta)=1$. This is the area-preserving shear in \fg{slopecut}: straight fibers in parallel planes with different directions. If $\mathbf{V}(\xi,\eta)=(-\eta,\xi)$, then $[\D\mathbf V]=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, and $A(\mathbf{Q},\zeta)=1+\zeta^2$. Compare the original square and the rotated, enlarged squares in \fg{areacuts}. Every individual fiber is straight, yet the area changes. The trace test alone is insufficient because the second-order change in $\zeta$ is not zero.
+\fig{\areacutsfigure}{Straight fibers whose bundle area does change: horizontal cuts of the arrangement with slope $\mathbf{V}=(-\eta,\xi)$. The highlighted arrow represents a transported radial displacement. The factor $1+\zeta^2$ follows from \eqref{eq:area}. Adapted from \cite{EvansTI}.}{areacuts}
+
+\subsubsection{Construction from straight rows}
+We now develop a constructive representation of the solutions to the planar equations~\eqref{eq:planar}. This is the straight-row construction of \cite[Section 32]{EvansTI}. The distinction between a row and a fiber is essential: a row is a line segment of entry sites on the two-dimensional cut, while a fiber is a line in the three-dimensional body.
+
+The two-by-two calculation in Lemma~\ref{lem:nil} shows that $(\D \mathbf{V})^2=0$ from zero trace and determinant. At a regular point of the slope field, meaning $\D \mathbf{V}\ne0$, the image and kernel are both one-dimensional and coincide. We shall see that the kernel direction gives a straight row along which the slope vector is constant.
+
+Choose Cartesian axes $(\xi,\eta)$ on the cut with the rows nearly vertical near a regular point. Label them by their crossings $(t,0)$ of the transverse horizontal axis. For a smooth scalar function $f(t)$ let the row have direction $(f(t),1)$:
+\begin{equation}\label{eq:rows}
+ \xi=t+\eta f(t).
+\end{equation}
+Given another smooth scalar function $g(t)$ and a starting planar vector $\mathbf{V}_*$, prescribe the slope
+\begin{equation}\label{eq:slope}
+ \mathbf{V}(\xi,\eta)=\mathbf{V}_*+\int_0^t g(r)(f(r),1)\,\dd r,
+\end{equation}
+where the label $t$ is determined by~\eqref{eq:rows}. The interpretation of~\eqref{eq:rows}--\eqref{eq:slope} is as follows. Along the diameter $\eta=0$, the derivative of the slope with respect to $t$ is prescribed by $g(t)(f(t),1)$. The slope is then extended as a constant along the row through $(t,0)$. Every fiber entering along that row has the same direction. On a small enough strip the derivative $1+\eta f'(t)$ of the row map is positive, so its inverse label is smooth. Differentiation of~\eqref{eq:rows} gives
+\[
+ \partial_\xi t=\frac{1}{1+\eta f'(t)},\qquad
+ \partial_\eta t=-\frac{f(t)}{1+\eta f'(t)}.
+\]
+Together with~\eqref{eq:slope} this yields
+\begin{equation}\label{eq:rowderivative}
+ \D \mathbf{V}=\frac{g(t)}{1+\eta f'(t)}(f(t),1)\otimes(1,-f(t)).
+\end{equation}
+The vectors in the dyad are perpendicular. Its trace vanishes and its rank is at most one, so its determinant vanishes too. This verifies the planar equations.
+
+For nonparallel rows one can take $f(t)=t$, $g(t)=1$, $\mathbf{V}_*=0$. Then $\xi=t(1+\eta)$ and $\mathbf{V}=(t^2/2,t)$, giving a nonparallel straight bundle by~\eqref{eq:bundle}. The three views in \fg{rows} show another example, $f(t)=t^2$, $g(t)=1$, restricted to a strip on which $1+2\eta t>0$: first draw the entry rows, then prescribe the slope on each, then draw the fibers through the rows. Unlike a profile in parallel planes, the rows themselves change direction. In space each such row and its parallel fibers span a piece of a plane, whose orientation can vary between rows.
+\fig{\rowsfigure}{From the rows to the fibers. For $f(t)=t^2$, $g(t)=1$, $\mathbf{V}_*=0$, the horizontal slopes on the rows are $(t^3/3,t)$. The fibers entering along the gold row have one common slope (arrows scaled). The displayed strip satisfies $1+2\eta t>0$, so the rows do not intersect. The left and middle drawings are in the horizontal cut, whereas the right drawing is a spatial projection of the distinct fibers, so crossings in the projection need not be spatial intersections. Adapted from \cite{EvansTI}.}{rows}
+
+\subsubsection{Completeness and stationary rows}
+To prove that the preceding construction captures every smooth slope field, we must first derive the rows and then check that they extend through exceptional configurations. A point on the cut is called regular if $\D\mathbf V\ne0$ and stationary if $\D\mathbf V=0$. A stationary point need not have zero slope. One cannot assume that every point is regular.
+
+\begin{proposition}[Regular chords]\label{prop:chords}
+Near every regular point of a smooth solution of \eqref{eq:planar}, the slope has the form \eqref{eq:rows}--\eqref{eq:slope} with smooth $f,g$, $g\ne0$. In any open disk of definition, the regular row through such a point extends to the boundary in both directions as a straight chord of regular points with constant slope.
+\end{proposition}
+\begin{proof}
+At a regular point $\D \mathbf{V}$ has rank one. Choose one component with nonzero gradient and use its value as a coordinate $r$ on a small patch (complete it by a Cartesian coordinate whose gradient is not parallel to its gradient, then apply the inverse function theorem). The other component has derivative zero along the connected sets of constant $r$, since the two rows of the rank-one derivative are proportional. Thus $\mathbf{V}=\boldsymbol{\Gamma}(r)$ for a smooth planar curve $\boldsymbol{\Gamma}$ with nonzero derivative $\boldsymbol{\Gamma}'(r)$. The image of $\D \mathbf{V}=\boldsymbol{\Gamma}'(r)\otimes\Gradcut r$ is the line along $\boldsymbol{\Gamma}'(r)$. Its kernel is the same line, and is tangent to a level of $r$. On any such level $r$ is constant, so this tangent direction is fixed, and the level is a straight row. Choose the transverse axis $\eta=0$ and label the rows by $t$. Their line direction is $(f(t),1)$ for a smooth function $f$, and the derivative of $\mathbf{V}$ along the axis belongs to that image line. It is $g(t)(f(t),1)$ with $g\ne0$. Integration gives \eqref{eq:slope}.
+
+It remains to show that a regular chord cannot end at an interior stationary point. Rotate and translate axes so that the particular row to be continued is vertical through $(0,0)$. Around each regular point on it the kernel direction has the form $(F_0,1)$, with
+$F_0=(\partial_\xi V_1)/(\partial_\xi V_2)$ and $a_0=\partial_\xi V_2\ne0$. Along each row $F_0$ is constant and $V_2$ is constant. In the neighboring regular patch, writing $\mathcal{T}=\partial_\eta+F_0\partial_\xi$ for differentiation in the row direction, these statements give $\mathcal{T}F_0=0$, $\mathcal{T}V_2=0$. Differentiate each in $\xi$ and put $c_0=\partial_\xi F_0$. The product rule gives $\mathcal{T}c_0=-c_0^2$ and $\mathcal{T}a_0=-c_0a_0$. On the chosen vertical row $F_0=0$ and $\mathcal{T}=\partial_\eta$. Integration therefore yields
+\[
+ c_0(\eta)=\frac{c_0(0)}{1+\eta c_0(0)},\qquad
+ a_0(\eta)=\frac{a_0(0)}{1+\eta c_0(0)}.
+\]
+The formulas also apply if $c_0(0)=0$. At a finite interior endpoint the denominator cannot vanish, because $a_0(0)\ne0$ and the derivative of the smooth slope field is bounded near that endpoint. Nor can $a_0$ tend to zero while the denominator remains finite. The endpoint would still be regular, with vertical kernel by continuity, so the local construction continues the row. This excludes interior ends in either direction.
+\end{proof}
+
+Regular chords cannot intersect in the open disk unless they coincide, because the derivative at an intersection would have to have two different kernel directions despite its rank one. This gives the mechanism for continuing the description near a stationary point. Figure~\ref{fig:chords} depicts the noncrossing bound on nearby chords: even though their directions can vary, two such rows cannot cross within the disk.
+\fig{\chordfigure}{Regular rows extend as chords across a disk. Two rows meeting the horizontal diameter in nearby sites cannot cross within the disk. Their order at the upper and lower horizontal cuts bounds the difference of their slopes by a constant times the separation of their labels. A stationary row (dashed) can lie between them.}{chords}
+
+\begin{theorem}[Full row construction]\label{thm:rows}
+Every smooth solution of \eqref{eq:planar} is locally of the form \eqref{eq:rows}--\eqref{eq:slope} after a choice of axes, where $f$ may be Lipschitz, meaning $|f(t)-f(t')|\le k_L|t-t'|$ for a finite $k_L$, while $g$ and $gf$ are smooth. Conversely these data give a solution whenever the resulting slope field is smooth. At a stationary row the label description need not have smooth $f$.
+\end{theorem}
+\begin{proof}
+The regular case is Proposition~\ref{prop:chords}. If no regular points accumulate at a stationary point, shrink to a ball where the slope is constant and take $g=0$. Otherwise choose a disk of radius $R$ centered at the stationary point and a sequence of regular points approaching its center. Passing to a subsequence, the unoriented kernel lines converge to a line. Rotate coordinates to make it vertical. Every regular chord meeting a sufficiently small central disk must then have direction $(f,1)$ with $|f|\le1$. Indeed otherwise another sequence of regular chords approaching the center has a subsequence with limiting direction different from the vertical line. Since the limiting directions are not parallel, the intersection of one member of each sequence approaches the center (solve two linear equations for the intersection). The two regular chords would cross inside the original disk, which is impossible.
+
+Choose $\delta<R/8$ small enough that this bound holds in the disk of radius $2\delta$. Assign $f(t)$ on the regular crossings $|t|<\delta$ of the horizontal diameter. Any two such chords, with labels $t<t'$, extend at least to $\eta=\pm R/4$ since their horizontal positions on these cuts have absolute value at most $\delta+R/4$. They cannot exchange order between the cuts. The positive distances between them at $\eta=\pm R/4$ are $t'-t\pm(R/4)(f(t')-f(t))$, so
+\[
+ |f(t')-f(t)|\le \frac4R |t'-t|.
+\]
+We extend $f$ by its limits on the closure of the regular labels, then linearly on bounded gaps and constantly on any end gaps. This preserves the bound and $|f|\le1$: the endpoint slope bounds imply the same bound on each linear extension, and differences across gaps follow by adding successive distances. Set $k_L=4/R$. On $|\eta|\le h_0$ with $h_0k_L<1$ the map $t\mapsto t+\eta f(t)$ is strictly increasing. For two labels the absolute difference of their images is at least $(1-h_0k_L)|t-t'|$. Its inverse label is locally Lipschitz even as $\eta$ varies, because
+\[
+ (1-h_0 k_L)|t-t'|\le |\xi-\xi'|+\sup|f|\,|\eta-\eta'|.
+\]
+
+Shrink further to $|t|,|\eta|<\delta/4$ and $|\eta|<h_0$. The segment $\xi=t+\eta f(t)$ stays in the small disk where the slope bound holds. If any point of this segment is regular, its regular chord reaches the diameter at a label $|t'|<3\delta/4$, since $|\xi|<\delta/2$ and the chord slope is bounded by one. The strict increase of the row map at that height implies $t'=t$. Thus a stationary crossing has an entirely stationary segment, whereas a regular crossing has its regular chord. On either kind of segment $\mathbf{V}$ is constant.
+
+Set $g(t)=\partial_\xi V_2(t,0)$ on the diameter. Along that diameter the derivative of $\mathbf{V}$ is $g(t)(f(t),1)$, including at stationary labels where both components are zero. Both $g$ and $gf=\partial_\xi V_1(t,0)$ are smooth. Integrating along the diameter and copying the value along each segment gives \eqref{eq:slope}.
+
+Conversely, for such prescribed data, the inverse label is locally Lipschitz by the same estimate. Where $g\ne0$, $f=(gf)/g$ is smooth, and \eqref{eq:rowderivative} gives the desired equations. Where $g=0$, the derivative of the integral in \eqref{eq:slope} as a function of $t$ is zero. Composing with the Lipschitz inverse label still gives zero derivative: the integral's increment is of smaller order than the label increment, which is bounded by a constant times the Cartesian increment. Thus at these points $\D \mathbf{V}=0$. If the assembled field is smooth, \eqref{eq:planar} holds everywhere. This proves both directions, including stationary points.
+\end{proof}
+
+The smoothness qualification is important when prescribing data: smoothness of $g$ and $gf$ alone is not sufficient. For example, differentiation of the row formula at the entry axis gives $\partial_\eta V_1(t,0)=-g(t)f(t)^2$, which must also be smooth. On the other hand, $f(t)=|t|$ with $g(t)=\exp(-1/t^2)$ for $t\ne0$ and $g(0)=0$ gives smooth products $g,gf$. The inverse label on each side is $\xi/(1\pm\eta)$. Every derivative of the integral that vanishes at $t=0$ tends to zero there to arbitrarily high order, so the assembled field is smooth even though the row slope has a corner. Sections~32.4--32.5 of \cite{EvansTI} discuss the fuller smoothness criterion and examples at exceptional joins. For designing a regular bundle the simpler choice of smooth $f,g$ already suffices.
+
+This completes the straight-bundle construction, including continuation at stationary points. Before collecting the admissible layouts, we examine the geometric connections of this last family and the sufficiency of a small set of constitutive tests.
+
+\subsubsection{The steady-flow and force-free interpretations}
+Recall that a transversely isotropic layout associated with the identity placement is admissible if and only if its unit representative satisfies
+\[
+ |\mathbf{N}|=1,\qquad \Div \mathbf{N}=0,\qquad \D_{\mathbf{N}} \mathbf{N}=0 .
+\]
+To establish a connection to fluid mechanics, interpret $\mathbf{N}$ as the velocity of a steady flow of unit speed on the same Euclidean domain, with constant density normalized to one. The steady incompressible inviscid Euler equations without body force are
+\[
+ \Div \mathbf{N}=0,\qquad \D_{\mathbf{N}}\mathbf{N}=-\Grad p_f ,
+\]
+where $p_f$ is the fluid pressure (divided by the constant density if dimensional variables are used). Thus precisely the unit-speed steady Euler flows with constant pressure solve our line problem, and conversely local arrow choices for those flows produce admissible layouts. Note that the fluid pressure is not an additional field in our compressible elasticity problem. Rather, the two problems lead to the same geometric conditions on a unit vector field.
+
+There is a classical vorticity description. For a material vector field $\mathbf Y$ with components $(Y_1,Y_2,Y_3)$ its material curl is the vector
+\[
+ \curl \mathbf Y=(\partial_2 Y_3-\partial_3 Y_2,\ 
+            \partial_3 Y_1-\partial_1 Y_3,\ 
+            \partial_1 Y_2-\partial_2 Y_1).
+\]
+In this component formula, $\partial_1,\partial_2,\partial_3$ mean differentiation with respect to the reference Cartesian coordinates $X_1,X_2,X_3$, respectively. Using the cross product introduced in Section~\ref{sec:foundation}, direct component expansion gives
+\[
+ \D_{\mathbf{N}}\mathbf{N}=\Grad\left(\tfrac12 |\mathbf{N}|^2\right)-\mathbf{N}\times\curl \mathbf{N} .
+\]
+For unit $\mathbf{N}$ the gradient term vanishes. The acceleration is therefore zero if and only if $\curl \mathbf{N}=\tau \mathbf{N}$, where $\tau=\mathbf{N}\cdot\curl \mathbf{N}$ (the zero value is allowed). Taking the divergence and using $\Div\curl \mathbf{N}=0$ by commutation of partial derivatives gives
+\[
+ 0=\Div(\tau \mathbf{N})=\mathbf{N}\cdot\Grad\tau+\tau\Div \mathbf{N}=\mathbf{N}\cdot\Grad\tau.
+\]
+The proportionality factor is constant along each fiber, but need not be constant between fibers. Such divergence-free vector fields with velocity and vorticity parallel are often called generalized Beltrami fields. The straight-line property of constant-magnitude Beltrami fields has a classical antecedent: Truesdell~\cite[p.~11 and note~21]{Truesdell}, citing a result of Nem\'enyi and Prim, records the connection to straight streamlines for constant-speed fields. For related recent work on the theory of force-free and geodesic fields see Chern and Gross~\cite{Chern}. For instance, in a right-handed Cartesian frame with third axis along the fixed normal $\mathbf M$, the layered example $\mathbf{N}=(\cos\theta(h),\sin\theta(h),0)$ has
+\[
+ \curl \mathbf{N}=-\theta'(h)\mathbf{N} .
+\]
+The single scalar function $\theta$ changes the twist between layers without changing the acceleration or the divergence.
+
+The same equations arise for a magnetic field of constant magnitude. Let $\mathbf{B}=B_0\mathbf{N}$ for a positive constant $B_0$, in a region with constant magnetic permeability $\mu>0$ and no magnetic monopoles, so $\Div \mathbf{B}=0$. The Maxwell magnetic stress is
+\[
+ \mathbf T_{\mathrm{mag}}=\frac1\mu\left(\mathbf{B}\otimes \mathbf{B}-\tfrac12 |\mathbf{B}|^2 \mathbf{I}\right).
+\]
+Its divergence is $\mu^{-1}(\curl \mathbf{B})\times \mathbf{B}$ by the vector identity above. For constant $|\mathbf{B}|$, the second term in the stress is constant, so $\Div \mathbf T_{\mathrm{mag}}=(B_0^2/\mu)\Div(\mathbf{N}\otimes \mathbf{N})$. Thus our one-line layouts correspond exactly, locally, to constant-magnitude force-free magnetic fields, including the zero-curl case. Neither the remaining equations of plasma dynamics nor magnetic boundary conditions are supplied by this correspondence. It is the equivalence of the stress divergence conditions that establishes the connection to our classification.
+
+\subsubsection{Director geometry and straight-line congruences}
+A preferred unoriented unit line is commonly called a director in liquid-crystal theory. The decomposition of its derivative into distinct modes of distortion originates in work on director elasticity and is developed in \cite{Frank,Machon,Selinger,DaSilva,Pollard}. The bend vector is $\D_{\mathbf{N}} \mathbf{N}$ in our sign convention (the negative of $\mathbf N\times\curl\mathbf N$), and the splay is $\Div \mathbf{N}$. The signed twist is $\tau=\mathbf{N}\cdot\curl \mathbf{N}$. A fourth measurement, the shear of a bundle (called biaxial splay in the director literature), measures a symmetric trace-free change in its perpendicular plane. We can see the relation between these modes in the simplest reference coordinates, directly from the proof of Lemma~\ref{lem:nil}.
+
+At a regular point choose an orthonormal basis $\mathbf Z_1,\mathbf Z_2$ of the plane normal to $\mathbf N$, with $\mathbf Z_1\times\mathbf Z_2=\mathbf N$. This basis is adapted to the derivative of the fiber direction, not to the strain. We choose it so that the restricted derivative is $[\mathbf K]=\left(\begin{smallmatrix}0&0\\k&0\end{smallmatrix}\right)$ (choose the second basis direction along its image and the first perpendicular to it). The scalar $k$ is nonzero. Split $\mathbf{K}$ into its symmetric part $\mathbf{S}_K=(\mathbf{K}+\mathbf{K}^{\mathsf T})/2$ and its antisymmetric part $\mathbf{A}_K=(\mathbf{K}-\mathbf{K}^{\mathsf T})/2$:
+\[
+ [\mathbf S_K]=\frac12\begin{pmatrix}0&k\\k&0\end{pmatrix},\qquad
+ [\mathbf A_K]=\frac12\begin{pmatrix}0&-k\\k&0\end{pmatrix}.
+\]
+The symmetric matrix has trace zero, measures shear (principal values $k/2,-k/2$), and has the same squared sum of entries as the antisymmetric matrix. The latter measures the mean rotation of the bundle's perpendicular directions and $\tau=k$ with the chosen orientation. The infinitesimal normal square in \fg{shear} can be carried to a parallelogram of the same area. It can shear and its perpendicular directions can rotate although the area stays exactly fixed. The nilpotent derivative permits both distortions, with equal matrix norms, and it permits neither alone at a regular point. In particular, imposing zero twist or zero shear throughout an equal-stretch one-line layout in addition to universal equilibrium forces $\D \mathbf{N}=0$ everywhere and thus uniformity.
+\fig{\shearfigure}{A normal-section derivative of rank one with square zero. In the fiber-normal basis $\mathbf Z_1,\mathbf Z_2$ a step along $\mathbf Z_1$ gains a $\mathbf Z_2$ component, while a step along $\mathbf Z_2$ is unchanged. The map of the small square by $\mathbf{I}_{\!2\times2}+\ell \mathbf{K}$ is a shear of determinant one. Its symmetric and antisymmetric infinitesimal distortions have equal magnitude. Neither area change nor bending is needed.}{shear}
+
+This decomposition is used in liquid-crystal theory to characterize compatible distortions of directors. In the next section we will exploit the geometry of a moving orthonormal frame in this same spirit, differentiating the constraints on actual material directions rather than prescribing their derivatives independently. No Frank energy depending on director derivatives, nor director evolution law, is assumed in our hyperelastic classes. A related stress occurs in active nematics: the constant-activity directional stress has a force proportional to $\Div(\mathbf{N}\otimes \mathbf{N})$ (see Green, Toner, and Vitelli~\cite{Green}). Here its vanishing is required for every stored energy, whereas in active-fluid models the director dynamics and pressure impose different requirements.
+
+The arrangement of local straight fibers is also a line congruence, a two-parameter family of oriented straight lines, or locally a fibration when there is exactly one through each point. Harrison~\cite{Harrison} studies the geometry and topology of line fibrations of $\mathbb R^3$ in a broader, global setting. The map \eqref{eq:bundle} is a transversal parametrization by a plane of entry sites, just as one describes a family of rays crossing a cut. The constancy of the two-dimensional determinant in \eqref{eq:area} is our additional condition on this family. Along a straight line the derivative of $\mathbf{L}=\D \mathbf{N}$ has the elementary transport equation $\D_{\mathbf{N}} \mathbf{L}=-\mathbf{L}^2$: differentiate $\D_{\mathbf{N}}\mathbf{N}=0$ in $X_B$, giving $\sum_C N_C\partial_C L_{AB}+\sum_C L_{AC}L_{CB}=0$. This is a Euclidean matrix form of geodesic-congruence kinematics. Compare the expansion, shear, and rotation analysis in relativity~\cite[Ch.~2]{Poisson}. Here $\mathbf{L}^2=0$ by Lemma~\ref{lem:nil}, so the derivative itself is transported unchanged along each fiber. The different theories use related measures of adjacent trajectories, not the same physical laws.
+
+\subsubsection{Developable surfaces and the row construction}
+The straight-row construction is also closely related to the theory of developable surfaces. On a plane cut, $\Divcut \mathbf{V}=0$ says $\partial_\xi V_1+\partial_\eta V_2=0$. Hence locally there is a scalar potential $\phi$ with
+\[
+ \partial_\xi\phi=V_2,\qquad \partial_\eta\phi=-V_1,\qquad
+ \mathbf{V}=(-\partial_\eta\phi,\partial_\xi\phi).
+\]
+For example, on a small rectangle we can integrate the first prescribed derivative along $\eta=0$ and then the second along the vertical line through the variable point. Differentiating the resulting integral in $\xi$ yields $V_2$ because the mixed-derivative condition is just $\partial_\xi V_1+\partial_\eta V_2=0$. The potential is determined up to an additive constant.
+
+The Hessian $\D^2\phi$ is its two-by-two tensor of second partial derivatives on the cut. Multiplying it on the left by the matrix of the positive quarter turn $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ gives $\D \mathbf{V}$. The quarter turn has determinant one. Thus the second equation in \eqref{eq:planar} is exactly
+\begin{equation}\label{eq:MA}
+ \det\D^2\phi=\partial_{\xi\xi}\phi\,\partial_{\eta\eta}\phi-(\partial_{\xi\eta}\phi)^2=0.
+\end{equation}
+This is the homogeneous Monge--Amp\`ere equation in two dimensions. A graph surface $(\xi,\eta,\phi(\xi,\eta))$ has Gaussian curvature
+\[
+ K_{\phi}=\frac{\det\D^2\phi}{(1+|\Gradcut\phi|^2)^2}.
+\]
+Gaussian curvature is the product of the principal curvatures (the extremal normal curvatures at a surface point). The graph formula follows by comparing the metric and curvature matrices of its two tangent directions~\cite[Ch.~4]{Carmo}. More explicitly, the tangent vectors are $(1,0,\phi_\xi)$ and $(0,1,\phi_\eta)$, whose dot products form a matrix of determinant $1+|\Gradcut\phi|^2$. The matrix of the second fundamental form (the normal components of the second derivatives of the surface parametrization) is the Hessian divided by $\sqrt{1+|\Gradcut\phi|^2}$, since the unit graph normal is $(-\phi_\xi,-\phi_\eta,1)/\sqrt{1+|\Gradcut\phi|^2}$. The ratio of the two determinants gives the displayed formula. Equation~\eqref{eq:MA} therefore says the graph has zero Gaussian curvature. Such a smooth graph is locally developable: it can be unrolled locally without intrinsic stretching.
+
+This correspondence is illustrated in Figure~\ref{fig:developable}. The slope $[\mathbf V]=(0,k\xi)$ comes from the height function $\phi=k\xi^2/2$, a parabolic cylinder. The constant-slope rows are the straight lines $\xi=\text{constant}$ in the cut, and the graph has straight generators lying above them, with constant gradient along each. More generally, since both partial derivatives of $\phi$ are constant along each row of our construction, its height is affine along that row. The lifted row is a straight generator of the graph. The surface is an auxiliary mathematical object. It is not a material surface in the three-dimensional reinforced block unless separately prescribed.
+\fig{\developablefigure}{The planar slope field $[\mathbf V]=(0,k\xi)$ has potential $\phi=k\xi^2/2$. On the left, vertical rows of entry sites have constant slope within each row (arrows scaled). On the right, the graph is a parabolic cylinder and the highlighted row corresponds to a straight generator with constant gradient. A zero-curvature graph can be used to construct straight elastic fibers, although the graph itself need not represent a physical sheet of the solid.}{developable}
+
+The developable-graph interpretation is classical, not a new solution theory of the Monge--Amp\`ere equation. The straight segments of constant gradient in the smooth case go back to Hartman and Nirenberg~\cite{HN}. See the discussion and generalizations to weaker regularity in Jerrard~\cite{Jerrard} and the related level-set theory for flat isometric immersions in Hornung~\cite{Hornung}. For the present problem, the utility of this classical geometry lies in its ability to parameterize material layouts satisfying universal equilibrium. The straight-row proof in Section~\ref{sec:rigid}, adapted from \cite{EvansTI}, gives the constructive data of this particular geometry including stationary rows. The determinant condition for inertial straight trajectories, the kernel-image property of a rank-one derivative, and continuation of the level rows are the mathematical bridges between the different descriptions.
+
+\subsection{Four sufficient constitutive tests}\label{sec:ti_tests}
+The conditions~\eqref{eq:ti_general} were obtained using several stored-energy functions. We now show that, in addition to the two isotropic tests of Section~\ref{sec:isotropic}, it suffices to impose equilibrium for just two further polynomial stored-energy functions. Define
+\[
+ H_1=I_5+I_3 I_4 .
+\]
+Let $\mathbf{N}$ denote the unit representative of the preferred line, $\mathbf{D}=\mathbf{N}\otimes \mathbf{N}$, and $s_{\mathbf N}=\mathbf{N}\cdot \mathbf{C}\mathbf{N}$. The energy $s_{\mathbf N}$ (that is, $I_4$ for the first line or $I_6$ for the second) gives $\Div \mathbf{D}=0$. The energy $\mathbf{N}\cdot \mathbf{C}^2\mathbf{N}+I_3s_{\mathbf N}$ gives half the second Piola--Kirchhoff stress
+\[
+ \mathbf{C}\mathbf{D}+\mathbf{D}\mathbf{C}+I_3\mathbf{D}+I_3s_{\mathbf N} \mathbf{C}^{-1}.
+\]
+The first term has zero divergence because $\mathbf{C}$ is constant and $\Div \mathbf{D}=0$, as does $I_3\mathbf{D}$. The remaining divergence is
+\begin{equation}\label{eq:G}
+ \mathbf{G}_{\mathbf N}=\D_{\mathbf{C}\mathbf{N}}\mathbf{N}+\mathbf{N}\Div(\mathbf{C}\mathbf{N})+I_3\mathbf{C}^{-1}\Grad s_{\mathbf N}.
+\end{equation}
+Equilibrium is $\mathbf{G}_{\mathbf N}=0$, where $\mathbf G_{\mathbf N}$ is a material vector obtained after factoring out the constant deformation gradient. Unlike in the derivation of~\eqref{eq:ti_reduced}, we have not assumed that $s_{\mathbf N}$ is constant: the mixed test supplies the missing information.
+
+At a regular point Lemma~\ref{lem:nil} writes $\D \mathbf{N}=\mathbf{A}\otimes \mathbf{B}$ with $\mathbf{A},\mathbf{B},\mathbf{N}$ mutually perpendicular. The derivative of the squared fiber stretch is $\Grad s_{\mathbf N}=2\mathbf{B}(\mathbf{A}\cdot \mathbf{C}\mathbf{N})$. In \eqref{eq:G}, $\D_{\mathbf{C}\mathbf{N}}\mathbf{N}=\mathbf{A}(\mathbf{B}\cdot \mathbf{C}\mathbf{N})$ and $\mathbf{N}\Div(\mathbf{C}\mathbf{N})$ have zero component along $\mathbf{B}$. Taking the dot product with $\mathbf{B}$ therefore gives
+\[
+ 2I_3(\mathbf{B}\cdot \mathbf{C}^{-1}\mathbf{B})(\mathbf{A}\cdot \mathbf{C}\mathbf{N})=0 .
+\]
+Both $I_3$ and $\mathbf{B}\cdot \mathbf{C}^{-1}\mathbf{B}$ are positive: the latter is $(\mathbf{C}^{-1}\mathbf{B})\cdot \mathbf{C}(\mathbf{C}^{-1}\mathbf{B})$, and $\mathbf{C}$ is positive definite. Thus $\mathbf{A}\cdot \mathbf{C}\mathbf{N}=0$, and the gradient term is zero. Taking the dot product with $\mathbf{A}$ now gives $|\mathbf{A}|^2(\mathbf{B}\cdot \mathbf{C}\mathbf{N})=0$. Hence $\mathbf{C}\mathbf{N}$ is parallel to $\mathbf{N}$ at every regular point, just as in Lemma~\ref{lem:principal}.
+
+If all stretches differ, a continuous unit eigenvector on a regular neighborhood would have to select one of a finite set of vectors $\pm \mathbf{E}_i$ and be constant, a contradiction. Thus there are no regular points and the line is uniform. If two stretches agree, the same open-neighborhood argument of Section~\ref{sec:ti} makes $\mathbf{N}\cdot \mathbf{M}=0$ at every regular point, where $\mathbf{M}$ is the simple principal direction associated with the non-repeated stretch. The derivative of $\mathbf{N}\cdot \mathbf{M}$ is zero on the regular set (it is identically zero on that open set), and also on the stationary set (there $\D \mathbf{N}=0$). Consequently $\mathbf{N}\cdot \mathbf{M}$ is constant throughout the ball, zero if $\mathbf{N}$ varies at all. The remaining two equations \eqref{eq:straight} then give the plane profile by the angle calculation of Section~\ref{sec:ti}. When all stretches agree, the first dyad equation already yields the straight-bundle classification. The two one-line tests are thus sufficient in every branch.
+
+Thus equilibrium for $I_1/2,I_1^2/4,I_4,H_1$ implies one of the three admissible families just derived, and consequently equilibrium for every energy. These four tests suffice to establish universality. We make no assertion as to their minimality. We are now in a position to state the full classification.
+
+\subsection{Classification}
+The classification established above is summarized in the following theorem and illustrated in Figure~\ref{fig:atlasTI}.
+\fig{\atlasone}{Admissible transversely isotropic material layouts for a fixed affine placement. Left: one uniform line, admissible for any stretch spectrum and not required to coincide with any principal axis. Middle: the only nonuniform one-line layouts for exactly two equal stretches are profiles in planes normal to the simple principal unit direction $\mathbf{M}=\mathbf{E}_3$. Right: with equal stretches, the pictured straight fibers are grouped into rows of different directions on a cut. The gold fibers through one row are parallel. The different rows need not be parallel, and their infinitesimal normal bundle areas are preserved.}{atlasTI}
+\begin{theorem}[Transversely isotropic placement--material layout pairs]\label{thm:ti}
+A placement--material layout pair for this constitutive class is locally universal if and only if the placement is affine~\eqref{eq:affine} and its layout belongs locally to the following families:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Three distinct principal stretches: any uniform line.
+\item Exactly two equal principal stretches: any uniform line, or $\mathbf{N}=\mathbf{U}(h)$ as in~\eqref{eq:turn}, with $\mathbf{M}$ the simple principal direction.
+\item Three equal principal stretches: any straight-fiber bundle of constant infinitesimal normal area. This includes uniform lines and the rotation profiles, with more general nonparallel families also possible.
+\end{enumerate}
+Here uniformity refers to the layout, not alignment with strain axes. A uniform line may have any orientation. The classification is local: it holds on a sufficiently small neighborhood of any interior particle. A global extension through a specified specimen requires additional checks.
+\end{theorem}
+In Figure~\ref{fig:atlasTI}, the left panel illustrates a uniform direction. In the middle, the normal is the simple principal direction and the line $\mathbf{N}_1=\mathbf{U}(h)$ turns in the repeated-stretch plane. The right drawing illustrates the larger family permitted when the strain distinguishes no direction: straight nonparallel fibers that preserve the area of each infinitesimal bundle measured perpendicular to its tangent (normal area). Some of these bundles are profiles in parallel planes, but not all of them. The straight-row construction above gives explicit examples of these nonparallel families.
+
+The classification shows that repeated principal stretches allow for nonuniform layouts, which need not be restricted to parallel planes when all three stretches are equal. These constructions involve not just parallel layers but a three-dimensional congruence of straight fibers, with two-dimensional slope data related to developable surfaces. The next material class retains the same one-line equations for each of two perpendicular preferred lines. We shall see that the orthogonality constraint drastically restricts the geometries admissible for the two preferred lines.
+

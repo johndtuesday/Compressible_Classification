@@ -1,0 +1,90 @@
+\section{Static equilibrium}\label{sec:static}
+\subsection{Constitutive invariants}
+For each hyperelastic constitutive class, the stored-energy function depends on a collection of scalar invariants. We use the scalar arguments in \tab{invariants}, as in \cite{YaGo21,YaGo23}. The first three arguments are the isotropic invariants~\eqref{eq:isoInv}. They are independent of the material layout. The additional invariants depend on both the strain and the preferred lines, except for the reference-opening invariant $I_9$. The number of additional arguments increases with the number of independent preferred directions. The mixed invariant $I_8$ and the opening invariant $I_9$ do not depend on the senses chosen for the two unit representatives: reversing either unit representative changes the signs of both $q$ and $\mathbf{N}_1\cdot \mathbf{C}\mathbf{N}_2$, leaving their product unchanged, and leaves $q^2$ unchanged.
+\begin{table}[tbp]\centering\tabletext
+\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}llL@{}}
+\toprule
+First needed for & Invariant & Formula & Meaning\\\midrule
+Isotropy &$I_1$&$\tr \mathbf{C}$& Sum of squared stretches\\
+ &$I_2$&$\tfrac12[(\tr \mathbf{C})^2-\tr(\mathbf{C}^2)]$& Sum of pairwise products of squared stretches\\
+ &$I_3$&$\det \mathbf{C}=J^2$& Squared volume ratio\\\midrule
+Transverse isotropy &$I_4$&$\mathbf{N}_1\cdot \mathbf{C} \mathbf{N}_1$& First squared fiber stretch\\
+ &$I_5$&$\mathbf{N}_1\cdot \mathbf{C}^2\mathbf{N}_1$& Square of the length of $\mathbf{C}\mathbf{N}_1$\\\midrule
+Orthotropy &$I_6$&$\mathbf{N}_2\cdot \mathbf{C} \mathbf{N}_2$& Second squared fiber stretch\\
+ &$I_7$&$\mathbf{N}_2\cdot \mathbf{C}^2\mathbf{N}_2$& Square of the length of $\mathbf{C}\mathbf{N}_2$\\\midrule
+Monoclinic &$I_8$&$q(\mathbf{N}_1\cdot \mathbf{C} \mathbf{N}_2)$& Coupling of the lines\\
+ &$I_9$&$q^2$& Squared cosine of reference angle\\\bottomrule
+\end{tabularx}
+\caption{Scalar constitutive arguments. Each class uses its own rows and all preceding rows. The isotropic problem uses $I_1,I_2,I_3$ only and requires no material layout. The last invariant depends on the layout alone. Its spatial variation can change the coefficients of the stress tensors associated with the other invariants.}\label{tab:invariants}
+\end{table}
+
+For instance, in the principal axes write $N_{1i}=\mathbf{N}_1\cdot \mathbf{E}_i$. The unit length of $\mathbf{N}_1$ and its first two directional invariants are
+\begin{equation}\label{eq:readcomponents}
+ \sum_{i=1}^3 N_{1i}^2=1,\qquad
+ I_4=\sum_{i=1}^3 d_i N_{1i}^2,\qquad
+ I_5=\sum_{i=1}^3 d_i^2N_{1i}^2.
+\end{equation}
+The first directional invariant is $|\mathbf{F}\mathbf{N}_1|^2$. The second is $|\mathbf{C}\mathbf{N}_1|^2$. If the three stretches differ, the three equations determine the squared components of the material direction. If two stretches coincide, their components enter only through their sum. If all coincide, these two directional invariants are the same for every unit vector. This observation will be essential, but it is not by itself an equilibrium condition.
+
+\subsection{Material and spatial derivatives and dyads}
+In order to express equilibrium, we distinguish derivatives with respect to the reference position from those with respect to the current position. Write $\partial_A=\partial/\partial X_A$ and $\partial_i=\partial/\partial x_i$ for the corresponding Cartesian partial derivatives. For a scalar field $f$ on the reference body, its material gradient $\Grad f$ has components $\partial_A f$. For a material vector field $\mathbf V$, its derivative $\D\mathbf V$ has component array with entries $\partial_B V_A$. Its directional derivative $\D_{\mathbf W}\mathbf V=(\D\mathbf V)\mathbf W$ is its rate of change in the material direction $\mathbf W$. Its material divergence $\Div\mathbf V=\tr(\D\mathbf V)=\sum_A\partial_A V_A$ is a scalar. For a tensor field $\mathbf T$ with a material second slot (the index denoting its reference input direction), the material divergence contracts that slot with the derivative. Its component formula, written for a tensor with a spatial first slot, is
+\[
+ (\Div\mathbf T)_i=\sum_{A=1}^3\partial_AT_{iA}.
+\]
+For a tensor with both slots material, replace $i$ by a material index $B$. Its divergence is a material vector. Similarly, on the current body we write $\gradx f$ for a spatial gradient, $\divx\mathbf v=\sum_i\partial_i v_i$ for a spatial vector divergence, and $(\divx\mathbf{t})_i=\sum_j\partial_j t_{ij}$ for the divergence of a spatial tensor $\mathbf{t}$. In the remainder of the paper, unless indicated otherwise, we differentiate with respect to the reference coordinates. In particular $\Div$ (uppercase) always denotes a material divergence, whereas $\divx$ (lowercase) denotes a spatial divergence. On planar reference cuts the same material operators act on the two local Cartesian coordinates. Here $\Gradcut$ and $\Divcut$ denote the gradient and divergence within such a cut.
+
+For vectors $\mathbf{V},\mathbf{W}$, their dyad $\mathbf{V}\otimes \mathbf{W}$ is the matrix with entries $V_AW_B$. On applying the dyad to a step $\mathbf{H}$ we obtain the vector $\mathbf{V}(\mathbf{W}\cdot \mathbf{H})$. If $\mathbf{V}$ is unit, $\mathbf{V}\otimes \mathbf{V}$ projects onto its line. Differentiating the entries and summing over the material index gives
+\begin{equation}\label{eq:product}
+ \Div(\mathbf{V}\otimes \mathbf{W})=\D_{\mathbf{W}} \mathbf{V}+\mathbf{V}\,\Div \mathbf{W}.
+\end{equation}
+For the unit-tension stress in the undeformed body of \fg{tension}, write $\mathbf{N}=\mathbf{N}_1$ for its unit direction and set $\mathbf{V}=\mathbf{W}=\mathbf{N}$. At the identity placement the first Piola--Kirchhoff stress for this example is $\mathbf N\otimes\mathbf N$, with the reference and current axes identified. The associated force per unit reference volume is
+\[
+ \Div(\mathbf{N}\otimes \mathbf{N})=\D_{\mathbf{N}}\mathbf{N}+\mathbf{N}\,\Div \mathbf{N}.
+\]
+The first term measures the change of the tangent along a fiber (the bend vector). It is perpendicular to the fiber, since differentiation of $\mathbf{N}\cdot \mathbf{N}=1$ in direction $\mathbf{W}$ gives $\mathbf{N}\cdot\D_{\mathbf{W}} \mathbf{N}=0$. The second term is parallel to the fiber and its scalar coefficient measures spreading, as we will show using cross-sectional areas in Section~\ref{sec:rigid}. We will exploit the orthogonality of these two terms repeatedly in the sequel.
+
+\subsection{Stored energy, stress, and force balance}
+For a given constitutive class, let $W$ denote the stored energy per unit reference volume, expressed as a smooth scalar function of the appropriate arguments in \tab{invariants}, with the same function at every particle. In particular, $W$ has no further explicit dependence on $\X$, nor does it depend on derivatives of the material layout. We allow every smooth function of these arguments, including functions with additional symmetry, without imposing a stress-free reference state, positivity, or material stability inequalities. The polynomial test energies below may be multiplied by any nonzero constant with units of energy per volume. When differentiating with respect to strain, hold the reference material directions fixed. Write $W_i$ for the partial derivative with respect to the $i$th argument, evaluated at the arguments at the particle. Note that these coefficients may depend on the reference opening even though $I_9$ is independent of strain.
+
+For two tensors $\mathbf{A}$ and $\mathbf{B}$ of the same type (represented by matrices in corresponding Cartesian frames), define their double contraction by $\mathbf{A}:\mathbf{B}=\sum_{i,A}A_{iA}B_{iA}$. For two purely material tensors the indices are both uppercase, and for two purely spatial tensors both are lowercase. We express the derivative of a scalar function of a tensor via this contraction. In particular the first Piola--Kirchhoff stress $\mathbf{P}=\partial W/\partial \mathbf{F}$ is such that for a small two-point tensor increment $\delta\mathbf F$ of $\mathbf F$ the first-order energy change is $\mathbf P:\delta\mathbf F$. Let $\mathbf{T}=\partial W/\partial \mathbf{C}$, a symmetric matrix, so that a symmetric increment $\mathbf{K}$ in $\mathbf{C}$ produces the first-order change $\mathbf{T}:\mathbf{K}$. Since $\mathbf C=\mathbf F^{\mathsf T}\mathbf F$, the first-order change of $\mathbf C$ under $\mathbf F\mapsto\mathbf F+\delta\mathbf F$ is $\mathbf F^{\mathsf T}\delta\mathbf F+(\delta\mathbf F)^{\mathsf T}\mathbf F$. Hence $\mathbf P:\delta\mathbf F=\mathbf T:(\mathbf F^{\mathsf T}\delta\mathbf F+(\delta\mathbf F)^{\mathsf T}\mathbf F)=2(\mathbf F\mathbf T):\delta\mathbf F$ (expand the components and use symmetry of $\mathbf{T}$). This gives
+\begin{equation}\label{eq:piola}
+ \mathbf{P}=\mathbf{F} \mathbf{S},\qquad \mathbf{S}=2\frac{\partial W}{\partial \mathbf{C}}
+             =2\sum_i W_i\frac{\partial I_i}{\partial \mathbf{C}}.
+\end{equation}
+The tensor $\mathbf{S}$ is the second Piola--Kirchhoff stress with two material slots, whereas $\mathbf P$ has a spatial first slot and a material second slot. The last equality follows from the chain rule. The sum is over the arguments for the chosen material class. In particular, $I_9$ has zero derivative with respect to $\mathbf{C}$: changing the placement does not change the reference opening.
+
+On a reference face with outward unit normal $\mathbf{M}$ the traction is $\mathbf{P}\mathbf{M}$ (force per unit reference area). For a small rectangular subbody, the difference of the tractions on its two opposite faces, multiplied by their areas, gives the contribution of the two faces to the resultant force. Summing the contributions from the three coordinate directions, dividing by the volume, and taking the limit as the subbody shrinks to a point yields the force per unit reference volume $\Div \mathbf{P}$. Consequently, the equilibrium condition in the absence of body forces is $\Div \mathbf{P}=0$. The same physical balance can be expressed in the current body. Let $\boldsymbol{\sigma}$ denote the Cauchy stress, so that $\boldsymbol{\sigma}\mathbf m$ is the force per unit current area on a face of current unit normal $\mathbf m$. The relation between the stresses is $\boldsymbol{\sigma}\circ\boldsymbol{\chi}=J^{-1}\mathbf P\mathbf F^{\mathsf T}$. Here $\boldsymbol{\sigma}\circ\boldsymbol{\chi}$ denotes the Cauchy stress evaluated at $\mathbf x=\boldsymbol{\chi}(\mathbf X)$, so it is a function of the reference position. Indeed, the vector area element $\mathbf M\,\dd A$ on a reference face maps to $\mathbf m\,\dd a=J\mathbf F^{-\mathsf T}\mathbf M\,\dd A$ on its current image, where $\mathbf F^{-\mathsf T}=(\mathbf F^{-1})^{\mathsf T}$ is the inverse transpose and $\dd A$ and $\dd a$ are the respective area elements. The area transformation follows by mapping two tangent edges and taking their cross product. In particular, a reference plane normal to $\mathbf M$ maps locally to a tangent plane normal to $\mathbf F^{-\mathsf T}\mathbf M$, not in general to $\mathbf F\mathbf M$. Equality of the forces on the corresponding faces gives this stress relation. The divergence theorem equates the integral of a stress divergence over a volume to the integral of its traction over the enclosing surface. Applying this theorem in both configurations and using $\dd v=J\,\dd V$ for corresponding volume elements gives
+\[
+ \Div\mathbf P=J(\divx\boldsymbol{\sigma})\circ\boldsymbol{\chi}.
+\]
+Consequently $\Div\mathbf P=0$ and $\divx\boldsymbol{\sigma}=0$ are equivalent balance equations, but express force per unit reference and current volume, respectively. In this paper we use the material form. There is no constraint on $J$ and hence no undetermined pressure multiplier in~\eqref{eq:piola}. For the universal equilibrium problem, the requisite boundary traction is determined separately for each stored-energy function.
+
+\subsection{Strain derivatives of the invariants}
+To compute the stress for a chosen energy we shall need the strain derivatives of its invariants. We collect these derivatives here for use in the four universal equilibrium problems.
+Write $\mathbf{T}_i=\partial I_i/\partial \mathbf{C}$ for the material tensor of strain derivatives, and for the available preferred lines denote
+\[
+ \mathbf{D}_i=\mathbf{N}_i\otimes \mathbf{N}_i,\qquad
+ \mathbf{M}_{12}=\mathbf{N}_1\otimes \mathbf{N}_2+\mathbf{N}_2\otimes \mathbf{N}_1
+\]
+(the latter is needed for the oblique layout). For the isotropic invariants, the increments of $\tr \mathbf{C}$ and $\tr(\mathbf{C}^2)$ under a symmetric increment $\mathbf{K}$ are $\tr \mathbf{K}$ and $2\mathbf{C}:\mathbf{K}$, respectively. The first-order determinant identity follows from expansion by cofactors: the derivative of $\det \mathbf{C}$ is $(\det \mathbf{C})\mathbf{C}^{-1}$ for the invertible symmetric $\mathbf{C}$, where $\mathbf{C}^{-1}$ is the inverse matrix. For the two directional invariants of $\mathbf{N}=\mathbf{N}_1$ or $\mathbf{N}_2$,
+\[
+ \delta(\mathbf{N}\cdot \mathbf{C}\mathbf{N})= (\mathbf{N}\otimes \mathbf{N}):\mathbf{K},\qquad
+ \delta(\mathbf{N}\cdot \mathbf{C}^2\mathbf{N})=\mathbf{N}\cdot(\mathbf{K}\mathbf{C}+\mathbf{C}\mathbf{K})\mathbf{N} .
+\]
+Here $\delta$ denotes the first-order change. The second expression equals $(\mathbf{C}\mathbf{D}+\mathbf{D}\mathbf{C}):\mathbf{K}$ for $\mathbf{D}=\mathbf{N}\otimes \mathbf{N}$. For the oblique layout the first-order change of $I_8$ is $q \mathbf{N}_1\cdot \mathbf{K}\mathbf{N}_2=\tfrac12q\mathbf{M}_{12}:\mathbf{K}$, whereas $I_9$ does not change. These calculations give \tab{derivatives}.
+\begin{table}[tbp]\centering\tabletext
+\begin{tabular}{@{}ll@{}}
+\toprule Invariant & Strain derivative $\mathbf{T}_i$\\\midrule
+$I_1,I_2,I_3$ & $\mathbf{I},\quad I_1 \mathbf{I}-\mathbf{C},\quad I_3 \mathbf{C}^{-1}$\\
+$I_4,I_5$ & $\mathbf{D}_1,\quad \mathbf{C}\mathbf{D}_1+\mathbf{D}_1\mathbf{C}$\\
+$I_6,I_7$ & $\mathbf{D}_2,\quad \mathbf{C}\mathbf{D}_2+\mathbf{D}_2\mathbf{C}$\\
+$I_8,I_9$ & $\tfrac12q \mathbf{M}_{12},\quad 0$\\\bottomrule
+\end{tabular}
+\caption{Strain derivatives of the scalar invariants. The first row is constant for an affine placement, but the directional tensors in the other rows need not be.}\label{tab:derivatives}
+\end{table}
+
+Notice that no assumption about the placement or the spatial variation of the preferred lines was necessary in obtaining these derivatives. They express how an invariant changes when $\mathbf{C}$ changes while the reference material directions at that particle are held fixed. The divergence of a matrix multiplied by a scalar will enter repeatedly: by differentiation of entries, for a scalar $f$ and matrix $\mathbf{T}$,
+\begin{equation}\label{eq:scalarproduct}
+ \Div(f\mathbf{T})=f\Div \mathbf{T}+\mathbf{T}\Grad f .
+\end{equation}
+Having established the stress representation and the equilibrium condition, we first determine the universal placements for the isotropic constitutive class.

@@ -1,0 +1,463 @@
+% Editable TikZ figures. Coordinate scales resize the geometry only; labels retain their physical font sizes.
+\tikzset{
+ guide/.style={draw=navy!45,line width=.5pt},
+ fiber/.style={draw=firstline,line width=.9pt},
+ fiberB/.style={draw=secondline,line width=.9pt},
+ force/.style={-{Latex[length=2.1mm]},draw=amber,line width=1.05pt},
+ vec/.style={-{Latex[length=2mm]},draw=navy,line width=.85pt},
+ smalltext/.style={font=\small,align=center},
+ plane/.style={fill=wash,draw=navy!50,line width=.55pt},
+ dotmark/.style={fill=amber,draw=white,line width=.35pt}
+}
+\newcommand{\axisarrow}[3]{\draw[vec,draw=#1] #2--#3;}
+\newcommand{\symmetryfigure}{%
+\begin{tikzpicture}[smalltext,scale=1.05]
+\foreach \xx/\titletext/\subtext in {0/Isotropic/{No preferred line},3.85/{Transversely isotropic}/{One line},7.7/Orthotropic/{Perpendicular lines},11.55/Monoclinic/{Oblique lines}}{
+ \begin{scope}[shift={(\xx,0)}]
+ \filldraw[fill=wash,draw=navy!65] (0,0) rectangle (2.45,1.65);
+ \filldraw[fill=white,draw=navy!65] (0,1.65)--(2.45,1.65)--(3.05,2.18)--(.60,2.18)--cycle;
+ \filldraw[fill=wash!80,draw=navy!65] (2.45,0)--(3.05,.53)--(3.05,2.18)--(2.45,1.65)--cycle;
+ \node[font=\small\bfseries] at (1.5,-.27){\titletext};
+ \node[font=\footnotesize] at (1.5,-.59){\subtext};
+ \end{scope}}
+\foreach \xx in {3.85,7.7,11.55}{\begin{scope}[shift={(\xx,0)}]\foreach \yy in {.34,.83,1.31}{\draw[fiber] (.2,\yy)--(2.25,\yy);}\end{scope}}
+\begin{scope}[shift={(7.7,0)}]\foreach \xx in {.47,1.22,1.97}{\draw[fiberB] (\xx,.18)--(\xx,1.47);}\draw[vec] (2.53,.81)--(2.94,1.17);\end{scope}
+\begin{scope}[shift={(11.55,0)}]\foreach \xx in {.28,.91,1.54}{\draw[fiberB] (\xx,.16)--++(.59,1.31);}\end{scope}
+\end{tikzpicture}}
+\newcommand{\placementfigure}{%
+\begin{tikzpicture}[smalltext,scale=1.23]
+\begin{scope}
+\draw[plane] (0,0)--(3,0)--(3,2.05)--(0,2.05)--cycle;
+\foreach \xx in {.75,1.5,2.25}{\draw[guide] (\xx,0)--(\xx,2.05);}
+\foreach \yy in {.51,1.02,1.53}{\draw[guide] (0,\yy)--(3,\yy);}
+\draw[fiber,line width=1.2pt] (0,.35)--(3,1.65);
+\fill[dotmark] (1.5,1) circle(2.5pt);
+\draw[vec] (1.5,1)--(2.35,1.37);
+\node[anchor=south,fill=wash,inner sep=1pt] at (2.10,1.49){$\mathbf H$};
+\node at (1.5,-.36){Reference body};
+\node[anchor=north east,fill=wash,inner sep=1pt] at (1.38,.72){$\X$};
+\end{scope}
+\draw[vec] (3.4,1.02)--(4.85,1.02) node[midway,above]{$\boldsymbol{\chi}$};
+\begin{scope}[shift={(5.2,0)},x={(1.35cm,0cm)},y={(.44cm,1.0cm)}]
+\draw[plane] (0,0)--(3,0)--(3,2.05)--(0,2.05)--cycle;
+\foreach \xx in {.75,1.5,2.25}{\draw[guide] (\xx,0)--(\xx,2.05);}
+\foreach \yy in {.51,1.02,1.53}{\draw[guide] (0,\yy)--(3,\yy);}
+\draw[fiber,line width=1.2pt] (0,.35)--(3,1.65);
+\fill[dotmark] (1.5,1) circle(2.5pt);
+\draw[vec] (1.5,1)--(2.35,1.37);
+\node[anchor=south,fill=wash,inner sep=1pt] at (2.10,1.51){$\mathbf h=\mathbf F\mathbf H$};
+\node[anchor=north east,fill=wash,inner sep=1pt] at (1.38,.70){$\x$};
+\end{scope}
+\node at (7.68,-.36){Current body};
+\end{tikzpicture}}
+\newcommand{\stretchfigure}{%
+\begin{tikzpicture}[smalltext,scale=1.07]
+% Orthographic stylized ellipsoids: vertical simple axis, equatorial plane horizontal
+\begin{scope}[shift={(1.9,1.55)}]
+ \filldraw[fill=wash!65,draw=navy] (0,0) ellipse[x radius=1.35cm,y radius=1.0cm];
+ \draw[guide,dashed] (0,0) ellipse[x radius=1.35cm,y radius=.39cm];
+ \draw[guide] (0,0) ellipse[x radius=.59cm,y radius=1.0cm];
+ \draw[vec] (0,0)--(1.35,0);
+ \draw[vec] (0,0)--(0,1);
+ \draw[vec] (0,0)--(-.44,-.32);
+ \node[anchor=west] at (1.43,.09){$\lambda_1$};
+ \node[anchor=south] at (0,1.12){$\lambda_3$};
+ \node[anchor=north west,fill=wash!65,inner sep=.6pt] at (-.45,-.40){$\lambda_2$};
+ \node[font=\small\bfseries] at (0,-1.42){Three distinct (simple)};
+\end{scope}
+\begin{scope}[shift={(6.7,1.55)}]
+ \filldraw[fill=wash!65,draw=navy] (0,0) ellipse[x radius=1.05cm,y radius=1.15cm];
+ \filldraw[fill=firstline!14,draw=firstline!85!black] (0,0) ellipse[x radius=1.05cm,y radius=.32cm];
+ \draw[guide] (0,0) ellipse[x radius=.43cm,y radius=1.15cm];
+ \draw[vec] (0,0)--(0,1.15) node[above]{$\lambda_3$};
+ \draw[fiber,-{Latex[length=2mm]}] (0,0)--(1.05,0);
+ \draw[fiber,-{Latex[length=2mm]}] (0,0)--(-.5,-.28);
+ \node[anchor=west,text=firstline] at (1.1,.02){$\lambda_1=\lambda_2$};
+ \node[font=\small\bfseries] at (0,-1.42){One simple, two equal};
+\end{scope}
+\begin{scope}[shift={(11.7,1.55)}]
+ \filldraw[fill=wash!65,draw=navy] (0,0) circle[radius=1.02cm];
+ \draw[guide] (0,0) ellipse[x radius=1.02cm,y radius=.32cm];
+ \draw[guide] (0,0) ellipse[x radius=.4cm,y radius=1.02cm];
+ \draw[vec] (0,0)--(1.02,0);
+ \draw[vec] (0,0)--(0,1.02);
+ \draw[vec] (0,0)--(-.43,-.28);
+ \node[anchor=south] at (0,1.15){$\lambda_1=\lambda_2=\lambda_3$};
+ \node[font=\small\bfseries] at (0,-1.42){Three equal};
+\end{scope}
+\end{tikzpicture}}
+% Generic three planar cuts, with one or two line families. Draw the back edges before
+% the planes and clip each colored family to its own plane.
+\newcommand{\layercuts}[4]{%
+\foreach \zz/\ang in {0/#1,.95/#2,1.9/#3}{
+ \begin{scope}[shift={(0,0,\zz)}]
+   \filldraw[plane] (-1.18,-1.04)--(1.18,-1.04)--(1.18,1.04)--(-1.18,1.04)--cycle;
+   \begin{scope}
+   \clip (-1.17,-1.03)--(1.17,-1.03)--(1.17,1.03)--(-1.17,1.03)--cycle;
+   \foreach \ss in {-.58,0,.58}{
+    \draw[fiber] ({-1.85*cos(\ang)-\ss*sin(\ang)},{-1.85*sin(\ang)+\ss*cos(\ang)})--({1.85*cos(\ang)-\ss*sin(\ang)},{1.85*sin(\ang)+\ss*cos(\ang)});
+   }
+   \ifnum#4>0
+   \foreach \ss in {-.58,0,.58}{
+    \draw[fiberB] ({-1.85*cos(\ang+#4)-\ss*sin(\ang+#4)},{-1.85*sin(\ang+#4)+\ss*cos(\ang+#4)})--({1.85*cos(\ang+#4)-\ss*sin(\ang+#4)},{1.85*sin(\ang+#4)+\ss*cos(\ang+#4)});
+   }
+   \fi
+   \end{scope}
+ \end{scope}}
+}
+\newcommand{\layerfigure}{%
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.55cm,.35cm)},z={(0cm,1cm)},smalltext,scale=1.25]
+\layercuts{0}{25}{53}{64}
+\draw[vec] (2.06,0,0)--(2.06,0,2.35);
+\node[anchor=west] at (2.17,0,2.18){Fixed normal};
+\node[anchor=north] at (0,-.64,-.35){Inclinations vary between planes};
+\end{tikzpicture}}
+\newcommand{\tensionfigure}{%
+\begin{tikzpicture}[smalltext,scale=1.04]
+\begin{scope}
+\draw[plane] (.0,.35) rectangle (2.75,1.53);
+\foreach \yy in {.57,.94,1.31}{\draw[fiber] (0,\yy)--(2.75,\yy);}
+\draw[force] (0,.94)--(-.64,.94);
+\draw[force] (2.75,.94)--(3.39,.94);
+\node[font=\small\bfseries] at (1.38,-.16){Straight, constant area};
+\node[font=\footnotesize] at (1.38,-.45){Resultant zero};
+\end{scope}
+\begin{scope}[shift={(5.15,0)}]
+\coordinate (O) at (1.35,2.45);
+\draw[plane] ($(O)+(220:1.70)$) arc(220:320:1.7)--($(O)+(320:.91)$) arc(320:220:.91)--cycle;
+\foreach \r in {1.04,1.3,1.57}{\draw[fiber] ($(O)+(220:\r)$) arc(220:320:\r);}
+\draw[force] ($(O)+(220:1.3)$)--++(-.42,.50);
+\draw[force] ($(O)+(320:1.3)$)--++(.42,.50);
+\draw[force] (1.35,1.05)--(1.35,1.64);
+\node[anchor=west,text=amber] at (1.50,1.77){$\mathbf r$};
+\node[font=\small\bfseries] at (1.35,-.16){Bending};
+\node[font=\footnotesize] at (1.35,-.45){Resultant inward};
+\end{scope}
+\begin{scope}[shift={(10.05,0)}]
+\draw[plane] (0,.75)--(2.8,.22)--(2.8,1.66)--(0,1.13)--cycle;
+\foreach \s in {-1,0,1}{\draw[fiber] (0,{.94+.17*\s})--(2.8,{.94+.66*\s});}
+\draw[force] (0,.94)--(-.26,.94);
+\draw[force] (2.8,.94)--(3.75,.94);
+\draw[force] (1.02,.94)--(1.58,.94);
+\node[anchor=north,text=amber,inner sep=1.5pt] at (1.30,.88){$\mathbf r$};
+\node[font=\small\bfseries] at (1.4,-.16){Spreading};
+\node[font=\footnotesize] at (1.4,-.45){Resultant toward wide end};
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\testfigure}{%
+\begin{tikzpicture}[smalltext,proc/.style={draw=navy!75,fill=wash,rounded corners=2pt,minimum height=.72cm,inner sep=6pt},node distance=.65cm and 1.05cm,scale=1.02]
+\node[proc] (A) at (0,1.0){$W=I_1/2$};
+\node[proc] (B) at (0,-.35){$W=I_1^2/4$};
+\node[proc] (D) at (3.3,1.0){$\Lap\boldsymbol{\chi}=0$};
+\node[proc] (E) at (3.3,-.35){$\Grad I_1=0$\\{\footnotesize with first test}};
+\node[proc] (G) at (7.35,.32){$\Lap I_1$\\$=2\sum_{i,A,B}(\partial_BF_{iA})^2=0$};
+\node[proc] (J) at (11.9,.32){$\mathbf{F}$ constant\\Affine placement};
+\draw[vec] (A.east)--(D.west);\draw[vec] (B.east)--(E.west);
+\coordinate (join) at ($(D.east)!0.43!(G.west|-D.east)$);
+\coordinate (upperentry) at ($(G.west)+(0,.18)$);
+\coordinate (lowerentry) at ($(G.west)+(0,-.18)$);
+\draw[vec] (D.east)--(join)--(join|-upperentry)--(upperentry);
+\draw[vec] (E.east)--(join|-E.east)--(join|-lowerentry)--(lowerentry);
+\draw[vec] (G.east)--(J.west);
+\end{tikzpicture}}
+% Shared atlas panels: use an oblique projection of three distinct cuts with no label in a plane.
+\newcommand{\atlasone}{%
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.47cm,.34cm)},z={(0cm,1cm)},smalltext,scale=1.04]
+\begin{scope}[shift={(0,0,0)}]\layercuts{23}{23}{23}{0}
+\node[font=\small\bfseries,anchor=north] at (0,0,-.63){Uniform line};
+\node[font=\footnotesize,anchor=north] at (0,0,-.99){Any stretch spectrum};
+\end{scope}
+\begin{scope}[shift={(5.15,0,0)}]\layercuts{0}{31}{62}{0}
+\draw[vec] (1.92,0,0)--(1.92,0,2.23);
+\node[anchor=south west,inner sep=1.5pt] at (1.92,0,2.26){$\mathbf M=\mathbf E_3$};
+\node[font=\small\bfseries,anchor=north] at (0,0,-.63){Two equal stretches};
+\node[font=\footnotesize,anchor=north] at (0,0,-.99){Rotate in repeated plane};
+\end{scope}
+\begin{scope}[shift={(10.3,0,0)}]
+% true f(t)=t, g=1 slope construction on a planar cut:
+\filldraw[plane] (-1.1,-.6,0)--(1.1,-.6,0)--(1.1,.6,0)--(-1.1,.6,0)--cycle;
+\foreach \t in {-.7,-.35,0,.35,.7}{
+\draw[guide] ({\t*(1-.46)},-.46,0)--({\t*(1+.46)},.46,0);
+\foreach \s in {-.43,0,.43}{
+\ifdim\t pt=.35pt
+  \draw[amber,line width=1pt] ({\t*(1+\s)-.2*\t*\t/2},{\s-.2*\t},-.2)--({\t*(1+\s)+2.0*\t*\t/2},{\s+2.0*\t},2.0);
+\else
+  \draw[fiber] ({\t*(1+\s)-.2*\t*\t/2},{\s-.2*\t},-.2)--({\t*(1+\s)+2.0*\t*\t/2},{\s+2.0*\t},2.0);
+\fi
+\fill[dotmark] ({\t*(1+\s)},\s,0) circle(1.2pt);
+}}
+\node[font=\small\bfseries,anchor=north] at (0,0,-.63){Three equal stretches};
+\node[font=\footnotesize,anchor=north] at (0,0,-.99){Straight, constant-area bundle};
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\atlastwo}{%
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.47cm,.34cm)},z={(0cm,1cm)},smalltext,scale=1.04]
+\begin{scope}\layercuts{18}{18}{18}{90}
+\draw[vec] (1.92,0,0)--(1.92,0,2.23);
+\node[font=\small\bfseries,anchor=north] at (0,0,-.70){Uniform frame};
+\node[font=\footnotesize,anchor=north] at (0,0,-1.04){Any stretch spectrum};
+\end{scope}
+\begin{scope}[shift={(5.3,0,0)}]\layercuts{0}{31}{62}{90}
+\draw[vec] (1.92,0,0)--(1.92,0,2.23);
+\node[anchor=south west,inner sep=1.5pt] at (1.92,0,2.26){$\mathbf M=\mathbf E_3$};
+\node[font=\small\bfseries,anchor=north] at (0,0,-.70){Two equal stretches};
+\node[font=\footnotesize,anchor=north] at (0,0,-1.04){Simple axis fixed};
+\end{scope}
+\begin{scope}[shift={(10.6,0,0)}]
+\begin{scope}[rotate=15]\layercuts{4}{33}{58}{90}
+\draw[vec] (1.92,0,0)--(1.92,0,2.23);
+\node[anchor=south west,inner sep=1.5pt] at (1.92,0,2.26){$\mathbf M$};
+\end{scope}
+\node[font=\small\bfseries,anchor=north] at (0,0,-.70){Three equal stretches};
+\node[font=\footnotesize,anchor=north] at (0,0,-1.04){Any fixed material axis};
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\atlasoblique}{%
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.47cm,.34cm)},z={(0cm,1cm)},smalltext,scale=1.04]
+\begin{scope}\layercuts{12}{12}{12}{64}
+\node[font=\small\bfseries,anchor=north] at (0,0,-.70){Uniform oblique layout};
+\node[font=\footnotesize,anchor=north] at (0,0,-1.04){Any stretch spectrum};
+\end{scope}
+\begin{scope}[shift={(5.3,0,0)}]\layercuts{0}{31}{62}{64}
+\draw[vec] (1.92,0,0)--(1.92,0,2.23);
+\node[anchor=south west,inner sep=1.5pt] at (1.92,0,2.26){$\mathbf M=\mathbf E_3$};
+\node[font=\small\bfseries,anchor=north] at (0,0,-.70){Two equal stretches};
+\node[font=\footnotesize,anchor=north] at (0,0,-1.04){Simple normal fixed};
+\end{scope}
+\begin{scope}[shift={(10.6,0,0)}]
+\begin{scope}[rotate=15]\layercuts{0}{31}{62}{64}
+\draw[vec] (1.92,0,0)--(1.92,0,2.23);
+\node[anchor=south west,inner sep=1.5pt] at (1.92,0,2.26){$\mathbf M$};
+\end{scope}
+\node[font=\small\bfseries,anchor=north] at (0,0,-.70){Three equal stretches};
+\node[font=\footnotesize,anchor=north] at (0,0,-1.04){Any fixed common normal};
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\eigenfigure}{%
+\begin{tikzpicture}[smalltext,scale=1.24]
+\foreach \xx in {0,5.5}{
+\begin{scope}[shift={(\xx,0)}]
+\filldraw[plane] (-1.35,-.50)--(1.45,-.50)--(2.15,.42)--(-.65,.42)--cycle;
+\draw[vec] (0,0)--(1.54,0) node[above right,inner sep=2pt]{$\mathbf A$};
+\draw[vec] (0,0)--(.83,.58);\node[anchor=west,inner sep=1.5pt] at (1.17,.65){$\mathbf B$};
+\draw[vec] (0,0)--(0,1.73) node[above]{$\mathbf{N}$};
+\end{scope}}
+\draw[force] (0,0)--(1.02,1.21) node[above right]{$\mathbf{C}\mathbf{N}$};
+\draw[guide,dashed] (1.02,1.21)--(1.02,.27);
+\draw[guide,dashed] (1.02,.27)--(.63,0)--(0,0);
+\draw[guide,dashed] (0,0)--(.39,.27)--(1.02,.27);
+
+\draw[guide,dashed] (1.02,1.21)--(0,.94);
+\draw[force] (5.5,0)--(5.5,1.33);
+\node[anchor=west,text=amber] at (5.57,1.15){$\mathbf{C}\mathbf{N}$};
+\node[font=\small\bfseries] at (.55,-.85){Possible components};
+\node[font=\small\bfseries] at (6.05,-.85){\shortstack{After directional equilibrium\\and invariant conditions}};
+\draw[vec] (2.55,.83)--(3.85,.83);
+\end{tikzpicture}}
+\newcommand{\diskfigure}{%
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.62cm,.37cm)},z={(0cm,1cm)},smalltext,scale=1.2]
+\filldraw[plane] (-1.35,-.92,0)--(1.35,-.92,0)--(1.35,.92,0)--(-1.35,.92,0)--cycle;
+% k=.55 with z=1.7. Upper polygon vertices are exactly images.
+\filldraw[plane] (-1.35,{-0.92-1.35*.55*1.7},1.7)--(1.35,{-0.92+1.35*.55*1.7},1.7)--(1.35,{.92+1.35*.55*1.7},1.7)--(-1.35,{.92-1.35*.55*1.7},1.7)--cycle;
+\foreach \a in {-1.12,-.56,0,.56,1.12}{
+ \foreach \b in {-.72,0,.72}{
+ \draw[fiber] (\a,{\b-.15*.55*\a},-.15)--(\a,{\b+1.85*.55*\a},1.85);
+ \fill[dotmark] (\a,\b,0) circle(1.25pt);}}
+ \draw[amber,line width=1.4pt] (.56,0,0)--(.56,{.55*.56*1.7},1.7);
+ \fill[dotmark] (.56,0,0) circle(2pt);
+ \fill[dotmark] (.56,{.55*.56*1.7},1.7) circle(2pt);
+ \draw[guide,-{Latex[length=1.6mm]}] (2.8,-.7,0)--(2.8,-.7,2) node[above]{$\zeta$};
+ \node[anchor=east,align=right] at (-2.0,-.15,0){Entry cut\\$\zeta=0$};
+ \node[anchor=east,align=right] at (-2.0,-.15,1.7){Upper cut\\at height $\zeta$};
+\end{tikzpicture}}
+\newcommand{\chordfigure}{%
+\begin{tikzpicture}[smalltext,scale=1.05]
+\draw[plane] (0,0) circle[radius=2.1cm];
+\draw[vec] (-2.35,0)--(2.35,0) node[right]{$\xi$};
+\draw[vec] (0,-2.26)--(0,2.35) node[above]{$\eta$};
+\begin{scope}
+\clip (0,0) circle[radius=2.1cm];
+\draw[guide,dashed] (-2.2,.525)--(2.2,.525);
+\draw[guide,dashed] (-2.2,-.525)--(2.2,-.525);
+\draw[fiber] ({-.82-.17*2.5},-2.5)--({-.82+.17*2.5},2.5);
+\draw[fiberB] ({.72-.20*2.5},-2.5)--({.72+.20*2.5},2.5);
+\draw[navy!80,dashed,line width=.9pt] (-.19,-2.2)--(-.19,2.2);
+\end{scope}
+\node[anchor=west] at (2.13,.525){$R/4$};
+\node[anchor=west] at (2.13,-.525){$-R/4$};
+\fill[dotmark] (-.82,0) circle(2pt);
+\fill[dotmark] (.72,0) circle(2pt);
+\node[anchor=north east] at (-.86,-.06){$t$};
+\node[anchor=north west] at (.76,-.06){$t'$};
+\node[font=\footnotesize,anchor=north] at (0,-2.43){Regular chords cannot cross};
+\end{tikzpicture}}
+\newcommand{\framefigure}{%
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.47cm,.34cm)},z={(0cm,1cm)},smalltext,scale=1.12]
+\foreach \xx/\lab/\colA/\colB/\colC in {0/{First axis fixed}/secondline/navy/firstline,4.6/{Second axis fixed}/firstline/navy/secondline,9.2/{Third axis fixed}/firstline/secondline/navy}{
+\begin{scope}[shift={(\xx,0,0)}]
+\foreach \h/\t in {0/0,.95/32,1.9/64}{
+\filldraw[plane] (-1,-.82,\h)--(1,-.82,\h)--(1,.82,\h)--(-1,.82,\h)--cycle;
+\draw[draw=\colA,line width=1.15pt,-{Latex[length=2mm]}] (0,0,\h)--({.84*cos(\t)}, {.84*sin(\t)},\h);
+\draw[draw=\colB,line width=1.15pt,-{Latex[length=2mm]}] (0,0,\h)--({-.80*sin(\t)}, {.80*cos(\t)},\h);
+}
+\draw[vec,draw=\colC,line width=1.15pt] (1.60,0,0)--(1.60,0,2.25);
+\node[anchor=north,font=\small\bfseries] at (0,0,-.54){\lab};
+\end{scope}}
+\end{tikzpicture}}
+\newcommand{\intersectionfigure}{%
+\begin{tikzpicture}[smalltext,scale=1.06]
+\draw[plane] (0,0) circle[radius=2cm];
+\coordinate (a1) at (-1.85,.11);\coordinate (a2) at (1.9,.39);\draw[fiber] (a1)--(a2);
+\coordinate (c1) at (.22,-1.95);\coordinate (c2) at (.44,1.94);\draw[fiberB] (c1)--(c2);
+\draw[vec,draw=firstline] (-.82,.1869067)--++(-.062,.830);
+\node[anchor=south west,text=firstline] at (-.88,1.02){$\mathbf M_a$};
+\draw[vec,draw=secondline] (.3037,-.47)--++(.85,-.04807);
+\node[anchor=north,text=secondline] at (1.15,-.66){$\mathbf M_c$};
+\fill[navy] (0,0) circle(1.9pt);
+\node[anchor=north east] at (-.05,-.06){$\mathbf{X}_*$};
+\coordinate (sliceQ) at (intersection of a1--a2 and c1--c2);
+\fill[dotmark] (sliceQ) circle(2.3pt);
+\node[anchor=south west,text=amber,inner sep=2pt] at (sliceQ){$\mathbf{Q}$};
+\node[anchor=west,text=firstline] at (2.07,.39){Slice for $a$};
+\node[anchor=west,text=secondline] at (2.07,1.67){Slice for $c$};
+\draw[guide,dashed,draw=secondline] (.44,1.94)--(2.02,1.67);
+\draw[guide,dashed,draw=firstline] (1.9,.39)--(2.02,.39);
+\end{tikzpicture}}
+\newcommand{\anglefigure}{%
+\begin{tikzpicture}[smalltext,scale=1.25]
+\begin{scope}
+\draw[guide,dashed] (1.4,0)--(2.1,1.21)--(.7,1.21);
+\draw[fiber,-{Latex[length=2mm]}] (0,0)--(1.4,0) node[right]{$\mathbf{N}_1$};
+\draw[fiberB,-{Latex[length=2mm]}] (0,0)--(.7,1.21) node[above]{$\mathbf{N}_2$};
+\draw[force] (0,0)--(2.1,1.21) node[above right]{$\mathbf{N}_1+\mathbf{N}_2$};
+\node[font=\small\bfseries] at (1.1,-.78){Original oblique lines};
+\end{scope}
+\draw[vec] (3.35,.55)--(4.02,.55);
+\begin{scope}[shift={(5.2,0)}]
+\draw[guide,dashed] (.7,0)--(.7,1.21)--(0,1.21);
+\draw[fiber,-{Latex[length=2mm]}] (0,0)--(1.4,0) node[right]{$\mathbf{U}_1$};
+\draw[vec] (0,0)--(0,1.4) node[above]{$\mathbf{U}_2$};
+\draw[fiberB,-{Latex[length=2mm]}] (0,0)--(.7,1.21) node[above right]{$\mathbf{N}_2$};
+\node[anchor=north] at (.35,-.12){$q \mathbf{U}_1$};
+\node[anchor=east] at (-.12,.60){$s \mathbf{U}_2$};
+\node[font=\small\bfseries] at (.9,-.78){Perpendicular frame};
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\shearfigure}{%
+\begin{tikzpicture}[smalltext,scale=1.48]
+\begin{scope}
+\draw[plane] (0,0)--(1.8,0)--(1.8,1.8)--(0,1.8)--cycle;
+\foreach \x in {.45,.90,1.35}{\draw[guide] (\x,0)--(\x,1.8);}
+\foreach \y in {.45,.90,1.35}{\draw[guide] (0,\y)--(1.8,\y);}
+\draw[vec] (0,0)--(1.0,0) node[below]{$\mathbf Z_1$};
+\draw[vec] (0,0)--(0,1) node[left]{$\mathbf Z_2$};
+\node[font=\small\bfseries] at (.9,-.70){Original normal cut};
+\end{scope}
+\draw[vec] (2.25,.9)--(3.43,.9) node[midway,above]{$\mathbf I_{2\times2}+\ell\mathbf K$};
+\begin{scope}[shift={(4.42,0)},x={(1cm,.5cm)},y={(0cm,1cm)}]
+\draw[plane] (0,0)--(1.8,0)--(1.8,1.8)--(0,1.8)--cycle;
+\foreach \x in {.45,.90,1.35}{\draw[guide] (\x,0)--(\x,1.8);}
+\foreach \y in {.45,.90,1.35}{\draw[guide] (0,\y)--(1.8,\y);}
+\draw[vec] (0,0)--(1,0) node[anchor=north west,inner sep=2pt]{$\mathbf Z_1+\ell k\mathbf Z_2$};
+\draw[vec] (0,0)--(0,1) node[left]{$\mathbf Z_2$};
+\end{scope}
+\node[font=\small\bfseries] at (5.32,-.70){Equal-area shear};
+\end{tikzpicture}}
+\newcommand{\developablefigure}{%
+\begin{tikzpicture}[smalltext,scale=1.25]
+\begin{scope}
+\draw[plane] (-1.4,-1.1) rectangle (1.4,1.1);
+\draw[amber!65,line width=2.0pt] (.5,-1.05)--(.5,1.05);
+\foreach \t in {-1.0,-.5,0,.5,1.0}{
+\draw[guide] (\t,-1.05)--(\t,1.05);
+\foreach \b in {-.66,0,.66}{
+\ifdim\t pt=0pt \fill[firstline] (\t,\b) circle(.7pt);\else\draw[fiber,-{Latex[length=1.4mm]}] (\t,\b)--(\t,{\b+.36*\t});\fi
+}}
+
+\draw[vec] (-1.4,-1.1)--(.4,-1.1) node[below]{$\xi$};
+\draw[vec] (-1.4,-1.1)--(-1.4,.4) node[left]{$\eta$};
+\node[font=\small\bfseries] at (0,-1.90){Slopes on the cut};
+\end{scope}
+\draw[vec] (2.0,0)--(3.4,0);
+\begin{scope}[shift={(5.2,-.15)},x={(1cm,0cm)},y={(.6cm,.32cm)},z={(0cm,1cm)}]
+\foreach \a in {-1.3,-1.1,...,1.3}{
+\draw[guide] (\a,-1.1,{.55*\a*\a})--(\a,1.1,{.55*\a*\a});}
+\foreach \b in {-1.1,-.55,0,.55,1.1}{
+\draw[navy!70,smooth,domain=-1.3:1.3,samples=35,variable=\x] plot (\x,\b,{.55*\x*\x});}
+\draw[amber,line width=1.4pt] (.5,-1.1,.1375)--(.5,1.1,.1375);
+\end{scope}
+\node[font=\small\bfseries] at (5.2,-1.90){Graph of the potential};
+\node[anchor=south] at (5.2,1.15){$\phi=k\xi^2/2$};
+\end{tikzpicture}}
+\newcommand{\designfigure}{%
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.53cm,.34cm)},z={(0cm,1cm)},smalltext,scale=1.15]
+% Block with full layer cuts and dashed back wireframe
+\draw[guide,dashed] (-1.18,1.04,0)--(-1.18,1.04,1.9);
+\draw[guide,dashed] (1.18,1.04,0)--(1.18,1.04,1.9);
+\layercuts{3}{36}{69}{64}
+\draw[guide] (-1.18,-1.04,0)--(-1.18,-1.04,1.9);
+\draw[guide] (1.18,-1.04,0)--(1.18,-1.04,1.9);
+\draw[vec,draw=navy!65] (.1,0,2.10)--(.1,0,2.75);
+\draw[vec,draw=navy!65] (.1,0,-.15)--(.1,0,-.75);
+\node[anchor=west,text=navy] at (.27,0,2.56){$\mathbf{M}$};
+\node[anchor=west,text=navy] at (.27,0,-.63){$-\mathbf{M}$};
+\draw[guide] (1.18,1.04,1.90)--(2.75,1.04,1.90);
+\node[anchor=west,align=left] at (2.83,1.04,1.90){Different inclinations\\at different heights};
+\draw[guide] (1.18,1.04,.02)--(2.75,1.04,.02);
+\node[anchor=west,align=left] at (2.83,1.04,.02){No directional traction\\through the layer};
+\end{tikzpicture}}
+
+% Planar sections of a straight bundle with v=(-eta,xi), adapted from EvansTI.
+\newcommand{\areacutsfigure}{%
+\begin{tikzpicture}[smalltext]
+\foreach \xshift/\lev/\lab in {0/0/{0},5.0/.5/{1/2},10/1/{1}}{
+\begin{scope}[shift={(\xshift,0)}]
+\pgfmathsetmacro{\shearcoord}{1.05*\lev}
+\begin{scope}[x={(1.05cm,\shearcoord cm)},y={(-\shearcoord cm,1.05cm)}]
+\filldraw[plane] (-.95,-.95)--(.95,-.95)--(.95,.95)--(-.95,.95)--cycle;
+\foreach \u in {-.95,-.475,0,.475,.95}{
+\draw[fiber,line width=.75pt] (\u,-.95)--(\u,.95);
+\draw[fiber,line width=.75pt] (-.95,\u)--(.95,\u);
+}
+\foreach \u in {-.95,-.475,0,.475,.95}{
+\foreach \v in {-.95,-.475,0,.475,.95}{\fill[navy] (\u,\v) circle(.75pt);}}
+\draw[force] (0,0)--(.92,0);
+\end{scope}
+\node[font=\small\bfseries] at (0,-2.27){$\zeta=\lab$};
+\node[font=\footnotesize] at (0,-2.65){$A=\pgfmathparse{1+\lev*\lev}\pgfmathprintnumber[precision=2]{\pgfmathresult}$};
+\end{scope}}
+\end{tikzpicture}}
+% Row construction f(t)=t^2, g(t)=1, v_* = 0, adapted from EvansTI.
+\newcommand{\rowsfigure}{%
+\begin{tikzpicture}[smalltext]
+\foreach \xs/\mode in {0/0,5.2/1}{
+\begin{scope}[shift={(\xs,0)},x={(1.3cm,0cm)},y={(0cm,1.25cm)}]
+\filldraw[plane] (-1.12,-.74) rectangle (1.12,.74);
+\draw[guide,-{Latex[length=1.5mm]}] (-1.12,0)--(1.34,0) node[right]{$\xi$};
+\draw[guide,-{Latex[length=1.5mm]}] (0,-.74)--(0,1.00) node[above]{$\eta$};
+\foreach \t in {-.6,-.3,0,.3,.6}{
+\pgfmathsetmacro{\f}{\t*\t}
+\ifdim\t pt=.3pt \def\rowcolor{amber}\else\def\rowcolor{firstline}\fi
+\draw[draw=\rowcolor,line width=.85pt] ({\t-.70*\f},-.70)--({\t+.70*\f},.70);
+\foreach \b in {-.40,0,.40}{
+\fill[navy] ({\t+\b*\f},\b) circle(.85pt);
+\ifnum\mode=1
+\ifdim\t pt=0pt\relax\else
+\draw[vec,draw=\rowcolor,-{Latex[length=1.5mm]}] ({\t+\b*\f},\b)--++({.50*\t*\t*\t/3},{.50*\t});
+\fi\fi
+}}
+\ifnum\mode=0 \node[font=\small\bfseries] at (0,-1.63){Rows on the cut};\else \node[font=\small\bfseries] at (0,-1.63){Slopes on the rows};\fi
+\end{scope}}
+\begin{scope}[shift={(10.4,-.58)},x={(1.07cm,0cm)},y={(.43cm,.33cm)},z={(0cm,1cm)}]
+\filldraw[plane] (-1.12,-.74,0)--(1.12,-.74,0)--(1.12,.74,0)--(-1.12,.74,0)--cycle;
+\foreach \t in {-.6,-.3,0,.3,.6}{
+\pgfmathsetmacro{\f}{\t*\t}
+\ifdim\t pt=.3pt \def\rowcolor{amber}\else\def\rowcolor{firstline}\fi
+\draw[draw=\rowcolor,line width=.85pt] ({\t-.70*\f},-.70,0)--({\t+.70*\f},.70,0);
+\foreach \b in {-.40,0,.40}{
+\draw[draw=\rowcolor,line width=.85pt] ({\t+\b*\f},\b,0)--({\t+\b*\f+1.55*\t*\t*\t/3},{\b+1.55*\t},1.55);
+\fill[navy] ({\t+\b*\f},\b,0) circle(.85pt);
+}}
+\end{scope}
+\node[font=\small\bfseries] at (10.4,-2.04){Fibers through the rows};
+\end{tikzpicture}}

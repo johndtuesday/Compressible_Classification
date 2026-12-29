@@ -1,0 +1,88 @@
+\section[Monoclinic materials]{Universal placement--material layout pairs for monoclinic materials}\label{sec:mono}
+\subsection{The placement--material layout problem}
+We finally consider the monoclinic constitutive class, in which the two prescribed preferred lines are neither parallel nor perpendicular. We prescribe a placement $\boldsymbol{\chi}$ and two labelled unit preferred directions $\mathbf{N}_1,\mathbf{N}_2$, with $q=\mathbf{N}_1\cdot \mathbf{N}_2$ satisfying $0<q^2<1$. For this invariant representation of monoclinic response, the placement--material layout pair is locally universal if $\Div \mathbf{P}=0$ for every smooth common energy $W(I_1,\ldots,I_9)$ subject to the same assumptions as before. Unlike the orthotropic problem, the angle between the lines need not be spatially constant a priori. We shall see that its constancy is a consequence of equilibrium. A prescribed constant opening is a special case. We exclude the perpendicular case, where the mixed strain test vanishes, and the coincident case, where the two lines do not span a plane.
+
+\subsection{Universal equilibrium equations}
+The stress is now $\mathbf{P}=2\sum_{i=1}^9 W_i \mathbf{F} \mathbf{T}_i$. Following the procedure adopted for transverse isotropy and orthotropy, select $W=I_i$ to obtain $\Div(\mathbf{F}\mathbf{T}_i)=0$ for each $i$. Note from Table~\ref{tab:derivatives} that $\mathbf{T}_9=0$, since changing strain alone does not change the reference opening. The linear test $I_9$ gives no new tensor equation. With the test $W=I_3^2/2$ we instead obtain $\mathbf{F}\mathbf{T}_3\Grad I_3=0$, hence $\Grad I_3=0$. For $W=I_3I_i$, the product rule again gives $\mathbf{F}\mathbf{T}_3\Grad I_i=0$ even when $i=9$. Since $\mathbf{F}\mathbf{T}_3$ is invertible, all invariants must be constant, including $I_9=q^2$.
+\begin{equation}\label{eq:mono_general}
+ \Grad I_i=0,\qquad \Div(\mathbf{F}\mathbf{T}_i)=0,\qquad i=1,\ldots,9.
+\end{equation}
+Conversely, the constancy of these invariants and the force equations make every term $2W_i\mathbf{F}\mathbf{T}_i$ in the stress divergence free. This proves equivalence to universal equilibrium. In particular a varying reference angle can affect the force from a volumetric stress, even though its own strain derivative is zero.
+
+\subsection{Reduction to an affine placement}
+As before, Theorem~\ref{thm:iso} makes the placement affine, and $\mathbf{F}$ can be factored out of each divergence in~\eqref{eq:mono_general}. The first three invariants and tensors are constant automatically. The equation for $\mathbf{T}_8=\tfrac12 q\mathbf{M}_{12}$ reduces to $\Div \mathbf{M}_{12}=0$ because $q^2$ is constant and nonzero and, with continuous choices of senses on the ball, $q$ is constant. In addition to the two one-line equations we therefore have one mixed force equation:
+\begin{equation}\label{eq:mono_reduced}
+ \begin{aligned}
+ &I_4,I_5,I_6,I_7,I_8,I_9\text{ constant},\\
+ &\Div \mathbf{D}_i=0,\qquad \Div(\mathbf{C}\mathbf{D}_i+\mathbf{D}_i\mathbf{C})=0,\quad i=1,2,\\
+ &\Div \mathbf{M}_{12}=0 .
+ \end{aligned}
+\end{equation}
+Recall $\mathbf{M}_{12}=\mathbf{N}_1\otimes \mathbf{N}_2+\mathbf{N}_2\otimes \mathbf{N}_1$. Unlike in orthotropy, the two lines need not be perpendicular. But we already know from Theorem~\ref{thm:ti} which shapes each line considered individually may have.
+
+\subsection{Three distinct (simple) principal stretches}
+The one-line result immediately forces both lines to be uniform. A uniform oblique layout satisfies every equation in~\eqref{eq:mono_reduced} because all its invariants and tensors are constant. Hence the first case is settled.
+
+\subsection{One simple and two equal principal stretches}
+The reduced equations~\eqref{eq:mono_reduced} give constant $q\ne0$. Suppose $\mathbf{N}_1$ varies and $\mathbf{N}_2$ is uniform. The first line turns in the repeated plane. The projection of the second line into that plane must make the fixed dot product $q$ with the varying unit direction of $\mathbf{N}_1$. A nonzero fixed planar vector has a fixed dot product with at most two different unit vectors in that plane (intersect a straight line with a circle), whereas a smoothly varying unit vector on a connected ball must assume infinitely many values. The projection must be zero, which would give $q=0$. This contradiction excludes the mixed uniform/nonuniform possibility. The argument with the labels interchanged is identical. If the layout is nonuniform both lines lie in the plane. Their fixed dot product means the difference of their angles is constant up to choice of branch and signs, by continuity. To express this geometry, set $\mathbf{U}=\mathbf{N}_1$ and choose the orientation of the planar basis $\mathbf R_1,\mathbf R_2$ in~\eqref{eq:turn} (and hence the sense of $\mathbf U_{\perp}$) so that the component of $\mathbf{N}_2$ along it is positive. In the notation of~\eqref{eq:turn}, the vectors are
+\begin{equation}\label{eq:oblique}
+ \mathbf{N}_1=\mathbf{U}(h),\qquad \mathbf{N}_2=q\,\mathbf{U}(h)+\sqrt{1-q^2}\,\mathbf U_{\perp}(h),\qquad 0<q^2<1 .
+\end{equation}
+Here the signed cosine $q$ is constant. The chosen sense of $\mathbf U_{\perp}$ makes its coefficient positive. Dotting the second vector with itself gives $q^2+(1-q^2)=1$, and dotting it with $\mathbf{N}_1$ gives $q$. Thus the two are unit and keep the same oblique angle while turning. Here $\mathbf M$ is a unit representative of the simple principal line associated with the non-repeated stretch. The formula will also describe an oblique layout turning in planes perpendicular to an arbitrary fixed normal when all stretches agree.
+A uniform material layout is the only remaining alternative. This establishes necessity. Conversely, when both preferred lines turn within the repeated-stretch plane, $\mathbf{C}\mathbf{N}_i=d\mathbf{N}_i$, their directional invariants are constant, $I_8=dq^2$, and the strain-weighted tensors are $2d\mathbf{D}_i$. By~\eqref{eq:profileforce}, the dyad equations hold for each line and also for their sum (which is perpendicular to $\mathbf{M}$ and depends only on $h$). Expanding the sum dyad and subtracting the individual dyads gives $\Div \mathbf{M}_{12}=0$. Hence the reduced equations hold, completing the case of two equal stretches.
+
+\subsection{Three equal principal stretches: the mixed equation}\label{sec:mono_frame}
+For $\mathbf{C}=d\mathbf{I}$ the directional invariants are $I_4=I_6=d$, $I_5=I_7=d^2$, $I_8=dq^2$. The opening remains constant. The strain-weighted equations are multiples of the first two tensor equations. Since
+\[
+ (\mathbf{N}_1+\mathbf{N}_2)\otimes(\mathbf{N}_1+\mathbf{N}_2)=\mathbf{D}_1+\mathbf{D}_2+\mathbf{M}_{12},
+\]
+the three remaining conditions are equivalently
+\begin{equation}\label{eq:monstatic}
+ \begin{aligned}
+ \Div(\mathbf{N}_1\otimes \mathbf{N}_1)&=0,\\
+ \Div(\mathbf{N}_2\otimes \mathbf{N}_2)&=0,\\
+ \Div((\mathbf{N}_1+\mathbf{N}_2)\otimes(\mathbf{N}_1+\mathbf{N}_2))&=0.
+ \end{aligned}
+\end{equation}
+The first two conditions coincide with those of orthotropy, whereas the third couples the two preferred lines. It is essential to recall that these three equations are used \emph{together with} the constant-opening condition. If the reference angle is not prescribed constant, the equations alone do not enforce it: for instance, both directions could lie in parallel planes and turn independently with height, so all three dyads would have zero divergence even while the opening varied. The test $I_3I_9$ detects this variation. Since the opening is constant by~\eqref{eq:mono_reduced}, we can now convert the oblique layout to a perpendicular frame without introducing derivatives of the opening. This reduction is adapted from Sections~24.2--24.3 of \cite{EvansMono}. The mixed equation will then select which of the three frame-turning alternatives survive. Set
+\[
+ \mathbf{U}_1=\mathbf{N}_1,\qquad s=\sqrt{1-q^2}>0,\qquad \mathbf{U}_2=\frac{\mathbf{N}_2-q\mathbf{U}_1}{s}.
+\]
+This is a Gram--Schmidt orthogonalization of the two material directions: we remove the projection of $\mathbf{N}_2$ along $\mathbf{U}_1$ and normalize the remaining vector. Indeed $\mathbf{U}_1\cdot \mathbf{U}_2=(q-q)/s=0$ and $|\mathbf{U}_2|^2=(1-q^2)/s^2=1$. Choose $\mathbf{U}_3$ perpendicular to both $\mathbf{U}_1,\mathbf{U}_2$ with consistent sign. Figure~\ref{fig:obliqueangle} displays the conversion and the components of $\mathbf{N}_2$ in this perpendicular frame.
+\fig{\anglefigure}{Orthogonalizing the two preferred lines. The left sketch shows $\mathbf{N}_1,\mathbf{N}_2$ and their sum (used in the third tension equation). On the right the very same $\mathbf{N}_2$ has projection $q \mathbf{U}_1$ along $\mathbf{U}_1$ and component $s \mathbf{U}_2$ perpendicular to it. The angle is fixed and both coefficients are constant. For the chosen senses in this drawing $q>0$.}{obliqueangle}
+
+The three divergence equations~\eqref{eq:monstatic} are equivalent to vanishing divergences of $\mathbf{N}_1\otimes \mathbf{N}_1$, $\mathbf{N}_2\otimes \mathbf{N}_2$ and $\mathbf{M}_{12}$. Since $\mathbf{N}_1=\mathbf{U}_1$, $\mathbf{N}_2=q \mathbf{U}_1+s \mathbf{U}_2$ with constant coefficients, expand:
+\begin{align*}
+ \mathbf{N}_1\otimes \mathbf{N}_1 &=\mathbf{U}_1\otimes \mathbf{U}_1,\\
+ \mathbf{M}_{12}&=2q\,\mathbf{U}_1\otimes \mathbf{U}_1+s(\mathbf{U}_1\otimes \mathbf{U}_2+\mathbf{U}_2\otimes \mathbf{U}_1),\\
+ \mathbf{N}_2\otimes \mathbf{N}_2&=q^2\mathbf{U}_1\otimes \mathbf{U}_1+qs(\mathbf{U}_1\otimes \mathbf{U}_2+\mathbf{U}_2\otimes \mathbf{U}_1)+s^2 \mathbf{U}_2\otimes \mathbf{U}_2.
+\end{align*}
+The first equation implies $\Div(\mathbf{U}_1\otimes \mathbf{U}_1)=0$. Subtract its multiple in the second, divide by nonzero $s$, and obtain $\Div(\mathbf{U}_1\otimes \mathbf{U}_2+\mathbf{U}_2\otimes \mathbf{U}_1)=0$. Substitute these in the third and divide by $s^2$ to obtain $\Div(\mathbf{U}_2\otimes \mathbf{U}_2)=0$. The converse follows directly from the same expansions. Thus the orthogonalized frame satisfies the orthotropic equations, together with one more force equation on the mixed dyad.
+
+Use \eqref{eq:product} for the mixed dyads. Since $\Div \mathbf{U}_1=\Div \mathbf{U}_2=0$, the remaining equation reads
+\[
+ 0=\D_{\mathbf{U}_2} \mathbf{U}_1+\D_{\mathbf{U}_1} \mathbf{U}_2=(b+a)\mathbf{U}_3
+\]
+by~\eqref{eq:frametable}. Therefore $a+b=0$. But $ab=0$ from \eqref{eq:abc}, so $a=b=0$ at every point (if $b=-a$, then $-a^2=0$). The third field $\mathbf{U}_3$ has zero derivative everywhere. The rotation profile is necessarily about the common perpendicular $\mathbf{U}_3=\mathbf{M}$, and the two original preferred lines have \eqref{eq:oblique} with the fixed $q$. This includes a uniform layout when the profile is constant. Conversely the profiles in~\eqref{eq:oblique} obey~\eqref{eq:profileforce} for the two lines and their sum, so all three conditions~\eqref{eq:monstatic} hold. With constant opening this suffices for universal equilibrium at equal stretches. Hence the additional mixed equation does not alter the form of the nonuniform layouts obtained in the orthotropic problem, but restricts the fixed axis to be the common perpendicular to the two preferred lines.
+
+\subsection{Seven sufficient constitutive tests}\label{sec:mono_tests}
+As in the earlier cases we begin by requiring equilibrium for the two isotropic energies. Five additional fixed polynomials suffice for the layout.
+For monoclinic symmetry, first use $I_3I_9$. Its half second Piola--Kirchhoff stress is $q^2I_3 \mathbf{C}^{-1}$, so its divergence being zero gives $\Grad q^2=0$. Hence $q$ is constant as before. The three tests $I_4,I_6,I_8$ now give $\Div \mathbf{D}_1=\Div \mathbf{D}_2=\Div \mathbf{M}_{12}=0$. The orthogonalization and frame argument of Section~\ref{sec:mono_frame} use only these equations and constant opening. They produce a fixed normal and a layered layout for \emph{every} strain, prior to testing $H_1$. With the latter test the one-line argument applies to $\mathbf{N}_1$. If the layout is nonuniform, $\mathbf{N}_1=\mathbf{U}(h)$ varies. Otherwise a constant $\mathbf{N}_1$ with the fixed plane normal and constant opening would give a constant $\mathbf{N}_2$. With distinct stretches $\mathbf{N}_1$ must be uniform, hence both are. With exactly two equal stretches the varying $\mathbf{N}_1$ must turn in the repeated plane. Because its normal is fixed and the nonconstant $\mathbf{N}_1$ takes two nonparallel values, the plane of the oblique layout must be the repeated plane. With equal stretches no further restriction arises. These outcomes agree with all the admissible layouts. If the opening is prescribed constant initially, the $I_3I_9$ test is unnecessary and six tests suffice.
+
+Consequently, the seven stored-energy functions $I_1/2,I_1^2/4,I_4,I_6,I_8,I_3I_9,H_1$ suffice to establish universality. Moreover, the calculation highlights the utility of coupling a volume invariant and a directional invariant: it implies the missing directional constraint without prescribing the value of the volume change. We may now state the complete classification.
+
+\subsection{Classification}
+The classification established above is summarized in the following theorem and illustrated in Figure~\ref{fig:atlasMO}.
+\fig{\atlasoblique}{Admissible monoclinic material layouts for a fixed affine placement. Left: any uniform oblique layout at a fixed opening, for any stretch spectrum. Middle: a turning oblique layout with its constant common perpendicular along the simple principal line, for two equal stretches. Right: when all stretches are equal, the common perpendicular can have any orientation. Both preferred lines lie in the planes and maintain their opening. In the nonuniform examples $\mathbf M=\mathbf U_3$ is perpendicular to both preferred lines. It is not itself one of the two prescribed directions.}{atlasMO}
+\begin{theorem}[Monoclinic placement--material layout pairs]\label{thm:mono}
+A placement--material layout pair for this constitutive class is locally universal if and only if the placement is affine~\eqref{eq:affine}, the opening $q^2$ is constant, and the layout belongs locally to the following families:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Three distinct principal stretches: any uniform oblique layout.
+\item Exactly two equal principal stretches: any uniform layout, or the two lines turning together in the repeated-stretch plane, as in~\eqref{eq:oblique}, with the simple principal line as their common perpendicular.
+\item Three equal principal stretches: any uniform layout, or the two lines turning together in parallel planes about an arbitrary fixed common perpendicular, as in~\eqref{eq:oblique}.
+\end{enumerate}
+\end{theorem}
+The classification is analogous to that for orthotropy except that the common perpendicular to the preferred lines must be the fixed axis of any nonuniform layout. Unlike the perpendicular lines, neither of the two oblique preferred lines can be the axis about which the other turns. The mixed force equation is responsible for this restriction.
+
+The nonuniform cases are parameterized by the fixed reference angle and a single rotation profile as in~\eqref{eq:oblique}. 
+

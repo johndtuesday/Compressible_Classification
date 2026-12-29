@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.97in,top=.88in,bottom=.80in]{geometry}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,tabularx,array,graphicx,xcolor,enumitem,tikz,fancyhdr,flafter,placeins,hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,3d}
+\definecolor{teal}{HTML}{24555C}
+\definecolor{navy}{HTML}{253C4B}
+\definecolor{wash}{HTML}{EDF2F3}
+\definecolor{amber}{HTML}{986311}
+\definecolor{firstline}{HTML}{006F70}
+\definecolor{secondline}{HTML}{AD3C1E}
+\definecolor{faceblue}{HTML}{22384F}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black,pdfauthor={John A. Evans},pdftitle={Universal placement/material layout pairs for compressible anisotropic solids}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+
+\numberwithin{equation}{section}
+\newcommand{\X}{\mathbf X}
+\newcommand{\x}{\mathbf x}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\I}{\mathbf I}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathrm D}
+\DeclareMathOperator{\Divop}{Div}
+\newcommand{\Div}{\Divop_{X}}
+\newcommand{\Divcut}{\Divop_{\mathrm{cut}}}
+\DeclareMathOperator{\divxop}{div}
+\newcommand{\divx}{\divxop_{x}}
+\newcommand{\Grad}{\nabla_{\!X}}
+\newcommand{\gradx}{\nabla_{\!x}}
+\newcommand{\Gradcut}{\nabla_{\!\mathrm{cut}}}
+\newcommand{\Lap}{\Delta_X}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Curlop}{Curl}
+\newcommand{\curl}{\Curlop_X}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\dyad}[1]{#1\otimes #1}
+\newcommand{\mixed}[2]{#1\otimes #2+#2\otimes #1}
+\newcommand{\run}[1]{\par\smallskip\noindent\emph{#1}\enspace}
+\newcommand{\fig}[4][!tb]{\begin{figure}[#1]\centering #2\caption{#3}\label{fig:#4}\end{figure}}
+\newcommand{\fg}[1]{Figure~\ref{fig:#1}}
+\newcommand{\tab}[1]{Table~\ref{tab:#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\tabletext}{\small\renewcommand{\arraystretch}{1.2}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape Universal placements and material layouts}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}\setlength{\headheight}{14pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{#1}}
+\renewcommand{\subsectionmark}[1]{}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}\raggedbottom
+\setcounter{tocdepth}{1}
+\setlength{\textfloatsep}{11pt plus 3pt minus 3pt}
+\setlength{\intextsep}{10pt plus 4pt minus 3pt}
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.85}\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.86}\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{4}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}\setlength{\abovecaptionskip}{6pt}\setlength{\belowcaptionskip}{0pt}
+\title{Universal placement/material layout pairs\\for compressible anisotropic solids}
+\author{John A. Evans\\[.2em]{\small Ann and H.J. Smead Department of Aerospace Engineering Sciences}\\{\small University of Colorado Boulder}\\[.1em]{\small\href{mailto:john.a.evans@colorado.edu}{\nolinkurl{john.a.evans@colorado.edu}}}}
+\date{}
+\input{figures/drawings}

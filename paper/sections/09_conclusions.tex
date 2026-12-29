@@ -1,0 +1,30 @@
+\section{Concluding remarks}\label{sec:conclusions}
+In this paper, we have derived a local classification of the universal placements for compressible isotropic elasticity and the universal placement--material layout pairs for compressible transversely isotropic, orthotropic, and monoclinic elasticity. In accordance with Ericksen's theorem, the placement in each case must be affine. Whereas in isotropic elasticity this condition is also sufficient, in anisotropic elasticity additional conditions on the reference material layout must be satisfied. Table~\ref{tab:atlas} collects the three anisotropic classifications proved in Theorems~\ref{thm:ti}, \ref{thm:ortho}, and~\ref{thm:mono}. By considering the three anisotropic classes in succession, we demonstrated how the equations for a single preferred line can be reused to determine the admissible layouts of the classes with two preferred lines. With three distinct stretches the layout must be uniform, whereas with two equal stretches it may turn within the repeated-stretch plane. For equal stretches the one-line problem permits general straight bundles of constant infinitesimal normal area, whereas the perpendicular frame and oblique layout reduce to rotation profiles in parallel planes.
+
+\begin{table}[!tb]\centering\tabletext
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}LLL@{}}
+\toprule
+Material layout & Three simple stretches & One simple, two equal stretches & Three equal stretches\\\midrule
+Transversely isotropic & Uniform line & Uniform line or rotation in the repeated-stretch plane & Straight fibers of constant infinitesimal normal area (including uniform lines)\\[2pt]
+Orthotropic & Uniform frame & Uniform frame or one axis fixed along the simple principal direction, with the others rotating in its normal planes & Uniform frame or one axis fixed, with the others rotating in its normal planes\\[2pt]
+Monoclinic & Uniform oblique layout & Uniform layout or both lines rotating in the repeated-stretch plane & Uniform layout or both lines rotating in parallel planes\\\bottomrule
+\end{tabularx}
+\caption{Admissible anisotropic material layouts for an orientation-preserving affine placement. Uniform layouts are admissible for every stretch spectrum. In each turning layout, the angle is a function only of the coordinate normal to the planes. Any of the three orthotropic frame labels may be fixed. For monoclinic symmetry the fixed direction is the common perpendicular and the reference opening is constant. Figures~\ref{fig:atlasTI}, \ref{fig:atlasOR}, and~\ref{fig:atlasMO} illustrate the respective rows. Isotropic elasticity requires no material layout.}\label{tab:atlas}
+\end{table}
+
+The proof also provides small sets of sufficient constitutive tests. Table~\ref{tab:tests} summarizes the tests from Sections~\ref{sec:isotropic}, \ref{sec:ti_tests}, \ref{sec:ortho_tests}, and~\ref{sec:mono_tests}. The two isotropic tests determine the placement for all four classes. The remaining tests determine the corresponding layout when there is one. They are sufficient tests, not asserted to be minimal.
+\begin{table}[!tb]\centering\tabletext
+\begin{tabularx}{\linewidth}{@{}lLr@{}}
+\toprule
+Constitutive class & Additional energies after $I_1/2,\ I_1^2/4$ & Total\\\midrule
+Isotropic & None & 2\\
+Transversely isotropic & $I_4,\ H_1$ & 4\\
+Orthotropic & $I_4,\ I_6,\ H_1+2H_2$ & 5\\
+Monoclinic & $I_4,\ I_6,\ I_8,\ I_3I_9,\ H_1$ & 7\\\bottomrule
+\end{tabularx}
+\caption{Sufficient constitutive tests for universal isotropic placements and universal anisotropic placement--material layout pairs. Here $H_1=I_5+I_3I_4$ and $H_2=I_7+I_3I_6$. For a prescribed constant monoclinic opening, omit $I_3I_9$ (six tests).}\label{tab:tests}
+\end{table}
+
+The one-line construction links the elastic equations to steady fluid motion, force-free magnetic fields, director fields, straight-line congruences, and developable surfaces. These connections elucidate the geometric significance of the equilibrium equations and provide constructive representations of their solutions. The moving-frame and mixed-force calculations then explain how a second preferred direction suppresses particular possibilities. Of particular relevance to material design, a nonuniformly reinforced body need not develop an interior force due to stress in its reference configuration, for every common smooth stored-energy function of the specified invariants. This is not a guarantee of a stress-free solid, a free-boundary equilibrium, or stability.
+
+The local constructions developed here suggest a number of avenues for further research. In particular, it would be of interest to characterize their global realizability on bodies of prescribed geometry and to incorporate the resulting material layouts into the design of reinforced solids subject to specified boundary conditions and constraints on manufacturability. Such studies would require investigation of the constitutive response and stability of individual candidate designs.

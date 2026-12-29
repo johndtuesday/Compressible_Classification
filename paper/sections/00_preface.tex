@@ -1,0 +1,30 @@
+\section*{Preface}
+
+On October 22, 2026, I began studying Ericksen's problem, which concerns the identification of all placements of an elastic body that can be maintained in static equilibrium, in the absence of body forces, for every homogeneous, isotropic, incompressible hyperelastic constitutive law. Over the course of that investigation, I was able to establish, working with ChatGPT, that the six classical families of universal placements exhaust all possibilities.
+
+Naturally, after that study concluded, I subsequently turned my attention to the anisotropic analogue of Ericksen's problem. Here, the question is a little different: Which pairs of placements and material layouts admit static equilibrium for every homogeneous, incompressible constitutive law in a given class? I elected to study three classes of materials in the following order: monoclinic, transversely isotropic, and orthotropic. This may not appear to be the most natural order in which to study these problems, but I think the reasons for doing so will become apparent to those who read the corresponding manuscripts. As the class of isotropic constitutive laws is contained in each of the three anisotropic constitutive classes, I could restrict my attention to the universal placements of isotropic elasticity and seek to identify the admissible material layouts for each such placement.
+
+Funnily enough, in pursuing these problems, I found that some of the most interesting mathematics arose when the body was not deformed at all. For instance, in studying the admissible fiber layouts of an undeformed transversely isotropic solid, I found myself confronted with the following problem in Euclidean geometry: Identify all smooth unit vector fields $\mathbf N$ for which
+\[
+ \Div(\mathbf N\otimes\mathbf N)=\Grad p
+\]
+for some scalar field $p$. Here, $\mathbf N$ describes the direction of the material fibers, and $p$ is a pressure field that can be invoked to maintain equilibrium. The operators $\Div$ and $\Grad$ denote the divergence and gradient with respect to the reference position, respectively. As it turns out, the set of solutions to this problem is remarkably rich.
+
+Of particular interest in the context of the present paper, however, is that one need not invoke a pressure field to obtain nonuniform fiber layouts. Consider, for instance, the unit vector field
+\[
+ \mathbf N=(\sin f(z),\cos f(z),0),
+\]
+where $z$ is the third Cartesian coordinate and $f$ is an arbitrary smooth function. By virtue of the product rule,
+\[
+ \Div(\mathbf N\otimes\mathbf N)
+ =\mathbf N(\Div\mathbf N)+(\mathbf N\cdot\Grad)\mathbf N.
+\]
+Since $\mathbf N$ is a unit vector field, the two terms on the right-hand side are perpendicular to one another. Consequently, the divergence of the dyad vanishes if and only if both terms vanish individually, and one can readily verify that this is the case for the vector field given above. More generally, in studying the incompressible problem, I came to learn that all such vector fields admit a rather nice geometric characterization: Their integral curves are straight lines, and the infinitesimal cross-sectional area of a bundle of these lines, as measured normal to the lines, is constant along the bundle. Interestingly, the lines need not be arranged in parallel planes as in the example above.
+
+On December 24, I turned my attention to compressible elasticity. Given what I had learned in studying the incompressible problems, I was able to quickly identify nonuniform material layouts for undeformed orthotropic and monoclinic solids as well as undeformed transversely isotropic solids. Inspired by these results, I turned to the literature to see what was already known concerning such layouts. Much to my surprise, Arash Yavari and Alain Goriely had concluded in their paper \emph{Universal deformations in anisotropic nonlinear elastic solids}~\cite{YaGo21} that the material layout in a universal placement--material layout pair must be uniform.
+
+Naturally, my first inclination was to determine what I had done wrong. In examining their arguments with ChatGPT (Astra), I came to realize that the argument used to establish uniformity of the material directions relies on the principal stretches being distinct, though this assumption is not present in the statement of the corresponding proposition. This prompted me to investigate the admissible material layouts in the cases of two and three equal principal stretches and, for completeness, to revisit the case of three distinct principal stretches. In contrast to much of the mathematics I had been contending with over the preceding two months, the mathematics here was largely of a nature that I could work through by hand.
+
+Given this observation, I thought a paper was in order. And, in working with ChatGPT on the preparation of this manuscript, I set out to do something that had proven rather difficult to do with my manuscripts on incompressible elasticity - write a paper that a first-year graduate student in mechanics with a background in continuum mechanics would be able to read. I also discovered in the process that there is some merit, when it comes to writing, in working with large language models of lesser mathematical capability. Anecdotally, and with all the biases associated with my own experiences with these models, I have found that the writing ability of a large language model tends to decrease as its mathematical ability increases. Go figure.
+
+In any event, I hope you enjoy reading this paper. It stands largely on the shoulders of those who came before me. I just happened upon a couple of cases that remained to be explored.
